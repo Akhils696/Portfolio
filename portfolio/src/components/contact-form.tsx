@@ -36,57 +36,55 @@ export function ContactForm({ email }: ContactFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="glass-panel rounded-[1.5rem] p-6 md:p-8">
-      <div className="grid gap-4 md:grid-cols-2">
-        <label className="space-y-2 text-sm">
-          <span className="text-[var(--color-text-soft)]">Your name</span>
+    <form onSubmit={handleSubmit}>
+      <div>
+        <label>
+          <span>Your name</span>
           <input
             required
             value={form.name}
-            onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
-            className="w-full rounded-2xl border border-white/10 bg-slate-950/35 px-4 py-3 text-white outline-none focus:border-sky-300/40"
-            placeholder="A recruiter, collaborator, or founder"
+            onChange={(event) =>
+              setForm((current) => ({ ...current, name: event.target.value }))
+            }
           />
         </label>
-        <label className="space-y-2 text-sm">
-          <span className="text-[var(--color-text-soft)]">Your email</span>
+        <label>
+          <span>Your email</span>
           <input
             required
             type="email"
             value={form.email}
-            onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
-            className="w-full rounded-2xl border border-white/10 bg-slate-950/35 px-4 py-3 text-white outline-none focus:border-sky-300/40"
-            placeholder="name@company.com"
+            onChange={(event) =>
+              setForm((current) => ({ ...current, email: event.target.value }))
+            }
           />
         </label>
       </div>
-      <label className="mt-4 block space-y-2 text-sm">
-        <span className="text-[var(--color-text-soft)]">Message</span>
+      <label>
+        <span>Message</span>
         <textarea
           required
           rows={6}
           value={form.message}
-          onChange={(event) => setForm((current) => ({ ...current, message: event.target.value }))}
-          className="w-full rounded-2xl border border-white/10 bg-slate-950/35 px-4 py-3 text-white outline-none focus:border-sky-300/40"
-          placeholder="Tell me about the role, project scope, or research direction."
+          onChange={(event) =>
+            setForm((current) => ({ ...current, message: event.target.value }))
+          }
         />
       </label>
-      <label className="mt-4 block space-y-2 text-sm">
-        <span className="text-[var(--color-text-soft)]">Open email in</span>
+      <label>
+        <span>Open email in</span>
         <select
           value={emailClient}
-          onChange={(event) => setEmailClient(event.target.value as EmailClient)}
-          className="w-full rounded-2xl border border-white/10 bg-slate-950/80 px-4 py-3 text-white outline-none focus:border-sky-300/40"
+          onChange={(event) =>
+            setEmailClient(event.target.value as EmailClient)
+          }
         >
           <option value="default">Default mail app</option>
           <option value="gmail">Gmail</option>
           <option value="outlook">Outlook</option>
         </select>
       </label>
-      <button
-        type="submit"
-        className="button-primary mt-5 w-full bg-[linear-gradient(90deg,#7dd3fc_0%,#34d399_52%,#f5c451_100%)] px-5 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(125,211,252,0.28)] hover:scale-[1.02] sm:w-auto"
-      >
+      <button className="pill" type="submit">
         Continue to email
       </button>
     </form>

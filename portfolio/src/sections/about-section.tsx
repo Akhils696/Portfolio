@@ -1,87 +1,102 @@
-import { Reveal } from "@/components/reveal";
-import { SectionHeading } from "@/components/section-heading";
-import { SkillsChart } from "@/components/skills-chart";
-import { focusBadges, interestAreas, skillChart, skillGroups } from "@/data/portfolio-data";
-
+import { FiArrowUpRight } from "react-icons/fi";
+const skills = [
+  ["Languages", "Python, Java, C, Embedded C, JavaScript, TypeScript, Shell"],
+  [
+    "AI & machine learning",
+    "Computer vision, NLP, CNNs, retrieval-augmented generation, LLM APIs, SHAP, OpenCV",
+  ],
+  ["Web & APIs", "React, Next.js, Node.js, Express, FastAPI, REST"],
+  [
+    "Data & tools",
+    "PostgreSQL, MongoDB, Weaviate, Milvus, Firebase, Docker, Git, Postman",
+  ],
+];
 export function AboutSection() {
   return (
-    <section id="about" className="py-24">
-      <div className="section-shell">
-        <Reveal>
-          <SectionHeading
-            eyebrow="About"
-            title="Building at the intersection of applied AI research and full-stack systems."
-            description="Akhil is a B.Tech Computer Science undergraduate at Amrita Vishwa Vidyapeetham focused on computer vision, NLP, LLM applications, and dependable product engineering."
-          />
-        </Reveal>
-        <div className="mt-12 grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-          <Reveal delay={0.06} className="glass-panel rounded-[1.5rem] p-6 md:p-8">
-            <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
-              <div>
-                <p className="eyebrow text-xs text-sky-300/80">Status</p>
-                <p className="mt-3 text-2xl font-semibold text-white">
-                  B.Tech Computer Science Student - Expected 2028
-                </p>
-                <div className="mt-8">
-                  <p className="eyebrow text-xs text-sky-300/80">AI Engineering Signals</p>
-                  <div className="mt-4 flex flex-wrap gap-3">
-                    {interestAreas.map((interest) => (
-                      <span
-                        key={interest}
-                        className="rounded-full border border-sky-300/12 bg-slate-950/35 px-4 py-2 text-sm text-slate-200"
-                      >
-                        {interest}
-                      </span>
-                    ))}
-                  </div>
+    <>
+      <div className="tint">
+        <section id="about" className="wrap block split">
+          <h2>
+            About me<span>.</span>
+          </h2>
+          <div>
+            <p className="lead">
+              I’m a computer science undergraduate at Amrita Vishwa Vidyapeetham
+              in Coimbatore, India.
+            </p>
+            <p>
+              I like to work on both sides of a model. In the lab, that means
+              checking which droplets an algorithm missed. In an app, it means
+              deciding what a dispatcher needs to see first.
+            </p>
+            <p>
+              I’m looking for internships where I can take an idea from an
+              experiment to software people use.
+            </p>
+            <h3>Technical expertise</h3>
+            <dl>
+              {skills.map(([category, items]) => (
+                <div key={category}>
+                  <dt>{category}</dt>
+                  <dd>{items}</dd>
                 </div>
-              </div>
-              <div className="grid gap-4 md:grid-cols-2">
-                {skillGroups.map((group) => {
-                  const Icon = group.icon;
-
-                  return (
-                    <div key={group.title} className="rounded-2xl border border-white/8 bg-white/5 p-5">
-                      <div className="flex items-center gap-3">
-                        <Icon className="text-lg text-sky-300" />
-                        <h3 className="text-lg font-semibold text-white">{group.title}</h3>
-                      </div>
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {group.items.map((item) => (
-                          <span
-                            key={item}
-                            className="rounded-full bg-slate-950/60 px-3 py-1 text-xs text-slate-200"
-                          >
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {focusBadges.map((badge) => {
-                const Icon = badge.icon;
-
-                return (
-                  <div
-                    key={badge.label}
-                    className="flex items-center gap-2 rounded-full border border-sky-300/16 bg-slate-950/30 px-4 py-2 text-sm text-sky-50"
-                  >
-                    <Icon className="text-sky-300" />
-                    {badge.label}
-                  </div>
-                );
-              })}
-            </div>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <SkillsChart items={skillChart} />
-          </Reveal>
-        </div>
+              ))}
+            </dl>
+          </div>
+        </section>
       </div>
-    </section>
+      <section className="wrap block split" id="experience">
+        <h2>
+          Experience<span>.</span>
+        </h2>
+        <div>
+          <small>May 2025 · Remote</small>
+          <h3>Python Development Intern</h3>
+          <a className="textlink" href="https://github.com/Akhils696/ShadowFox">
+            ShadowFox <FiArrowUpRight />
+          </a>
+          <p>
+            I broke Python assignments into reusable modules, debugged the
+            individual steps and documented how the pieces fit together.
+          </p>
+        </div>
+      </section>
+      <section id="research" className="wrap block split">
+        <h2>
+          Research<span>.</span>
+        </h2>
+        <div>
+          <small>ICSRF · 2025</small>
+          <h3>Multidimensional Assessment of Drinking Water Scarcity</h3>
+          <p>
+            I studied the social and economic impact of water scarcity using
+            human-centered design and participatory rural appraisal. I authored
+            and presented the work at the International Conference on
+            Sustainable Resilience.
+          </p>
+          <a
+            className="textlink"
+            href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5678442"
+          >
+            Read on SSRN <FiArrowUpRight />
+          </a>
+        </div>
+      </section>
+      <section className="wrap block split" id="achievements">
+        <h2>
+          Achievements<span>.</span>
+        </h2>
+        <div>
+          <small>Education &amp; competitions</small>
+          <h3>8.3 / 10 CGPA</h3>
+          <p>B.Tech in Computer Science and Engineering, expected 2028.</p>
+          <h3>4 hackathons</h3>
+          <p>
+            I worked with teams to build working prototypes at four open
+            hackathons and participated in competitive programming contests.
+          </p>
+        </div>
+      </section>
+    </>
   );
 }

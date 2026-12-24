@@ -9,7 +9,12 @@ type BuildEmailHrefInput = {
 
 const encode = (value: string) => encodeURIComponent(value);
 
-export function buildEmailHref({ to, client, subject = "", body = "" }: BuildEmailHrefInput) {
+export function buildEmailHref({
+  to,
+  client,
+  subject = "",
+  body = "",
+}: BuildEmailHrefInput) {
   const encodedTo = encode(to);
   const encodedSubject = encode(subject);
   const encodedBody = encode(body);
