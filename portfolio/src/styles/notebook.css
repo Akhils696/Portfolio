@@ -1,0 +1,110 @@
+.notebook {
+  margin-top: clamp(55px, 7vw, 115px);
+  scroll-margin-top: 30px;
+}
+.notebook h3 {
+  font-size: clamp(1.85rem, 3.5vw, 3.6rem);
+  margin: 10px 0;
+}
+.notebook > p {
+  margin-bottom: 35px;
+  color: #415068;
+}
+.notebook summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  font: 700 clamp(17px, 1.6vw, 24px) var(--display);
+  letter-spacing: -0.025em;
+  padding: 21px 0;
+}
+.notebook summary::-webkit-details-marker {
+  display: none;
+}
+.notebook summary span {
+  font:
+    500 14px "IBM Plex Sans Variable",
+    sans-serif;
+  color: var(--blue);
+  margin-left: auto;
+}
+.notebook summary:after {
+  content: "+";
+  font: 400 28px/1 var(--display);
+  transition: rotate 0.22s;
+}
+.notebook details[open] summary:after {
+  rotate: 45deg;
+}
+.notebook details {
+  border-top: 1px solid var(--line);
+}
+.notebook ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
+  gap: 30px 6%;
+  padding: 6px 0 36px;
+  animation: rise 0.36s ease;
+}
+.notebook li {
+  border-left: 2px solid #eca37e;
+  padding: 0 0 0 20px;
+}
+.notebook h4 {
+  font: 750 1.3rem/1.28 var(--display);
+  letter-spacing: -0.035em;
+  margin: 8px 0;
+}
+.notebook li p {
+  font-size: 16px;
+  color: #415068;
+}
+.notebook + .archive {
+  margin-top: 0;
+}
+#engineering {
+  scroll-margin-top: 30px;
+}
+#engineering dd a {
+  display: flex;
+  width: fit-content;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.profile-art .jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 24px;
+  font-size: 15px;
+}
+.jump a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.jump a:hover {
+  color: var(--ink);
+}
+#achievements .textlink {
+  margin: 12px 18px 0 0;
+}
+#research details p {
+  font-size: 16px;
+}
+@media (min-width: 920px) {
+  .profile-art .terrain {
+    max-height: 46vh;
+  }
+}
+
+#experience .textlink {
+  margin-top: 12px;
+}
+#engineering h3,
+#achievements h3 {
+  margin-top: 32px;
+}

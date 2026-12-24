@@ -19,6 +19,26 @@ export function ResearchSection() {
             two droplets as one. I used segmentation and explainability tools to
             inspect which candidates survived filtering.
           </p>
+          <details className="authors">
+            <summary>Experimental setup and validation</summary>
+            <p>
+              Our setup paired a 150 mm slotted disc and Arduino-controlled
+              motor with a FASTCAM Mini UX50 high-speed camera. The wider
+              acquisition campaign covered over 100,000 images. The figures
+              below refer to the smaller analysis run shared on GitHub.
+            </p>
+            <p>
+              I investigated whether frames from the same acquisition could leak
+              across training and evaluation sets. I also examined how
+              overlapping droplets and changes in lighting affected the masks.
+            </p>
+            <p>
+              Our separate validation notes cover four fixed segmentation
+              methods, 25 acquisitions and 420 original images. Controlled image
+              variations helped isolate changes in the masks without treating
+              each variation as a new observation.
+            </p>
+          </details>
           <dl className="run-facts">
             {[
               ["1,200", "images analyzed"],
@@ -51,7 +71,8 @@ export function ResearchSection() {
           <p>
             Sai Yogeshwer contributed the mathematical analysis and performance
             study. Our repository also includes a separate training script for
-            AbdomenMR.
+            AbdomenMR. My HPC experiments focused on submitting training jobs
+            through PBS and resuming work after interruptions.
           </p>
           <a
             className="textlink"

@@ -1,4 +1,5 @@
 "use client";
+import { Experiments } from "@/components/experiments";
 import { useRef, useState } from "react";
 import { FiArrowUpRight, FiX, FiGithub, FiPlus, FiMinus } from "react-icons/fi";
 import { projects, type Project } from "@/data/projects";
@@ -103,16 +104,17 @@ export function ProjectsSection() {
           )}
         </button>
       )}
+      <Experiments />
       <details className="archive">
         <summary>Earlier work &amp; practice</summary>
         <a href={github + "HACTIVATORS"}>
-          Drone dashboard · SIH prototype <FiGithub />
+          Drone camera and GPS simulation · Flask & OpenCV <FiGithub />
         </a>
         <a href="https://akhils696.github.io/HACTIVATORS/">
           Static preview · camera and sensor feeds offline <FiArrowUpRight />
         </a>
         <a href={github + "Time-Table-Management-System"}>
-          Timetable management · Python <FiGithub />
+          Timetable management · Python & Tkinter <FiGithub />
         </a>
         <a href={github + "Leet-Code"}>
           Algorithm practice · Python <FiGithub />
