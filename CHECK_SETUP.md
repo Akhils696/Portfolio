@@ -85,7 +85,7 @@ netstat -ano | findstr :5000
 taskkill /PID <PID> /F
 
 # Or use a different port
-# Create server/.env file with: PORT=5001
+# Set PORT=5001 in server/.env and match the proxy in client/vite.config.mjs
 ```
 
 ### ❌ Error: "Cannot GET /" or blank page
@@ -104,7 +104,7 @@ npm run install-all
 ### ❌ Error: "ECONNREFUSED" in browser console
 **Solution:**
 - Make sure backend is running on port 5000
-- Check that `client/package.json` has: `"proxy": "http://localhost:5000"`
+- Check that `client/vite.config.mjs` proxies `/api` to `http://localhost:5000`
 - Verify backend is accessible: Open http://localhost:5000/api/resume in browser
 
 ## Quick Diagnostic Commands

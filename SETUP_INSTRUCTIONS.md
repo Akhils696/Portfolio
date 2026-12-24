@@ -6,6 +6,8 @@
 
 The webpage won't work until you install all dependencies.
 
+Use Node.js 22.12 or later for the legacy development tools.
+
 ## Step-by-Step Setup
 
 ### 1. Install All Dependencies

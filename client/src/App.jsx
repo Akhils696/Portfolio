@@ -46,7 +46,7 @@ function App() {
           errorDetails = [
             "The request was sent but no response was received.",
             "The backend may be down or not responding.",
-            "Check the proxy setting in client/package.json.",
+            "Check the proxy setting in client/vite.config.mjs.",
           ];
         } else {
           errorMessage = error.message || "Unknown error";
