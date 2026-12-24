@@ -1,3 +1,4 @@
+import { ResearchSection } from "./research-section";
 import { Terrain } from "@/components/terrain";
 import { FiArrowUpRight } from "react-icons/fi";
 const skills = [
@@ -86,41 +87,7 @@ export function AboutSection() {
           </p>
         </div>
       </section>
-      <div className="paper">
-        <section id="research" className="wrap block split">
-          <h2>
-            Research<span>.</span>
-          </h2>
-          <div>
-            <small>Computer vision · 2026</small>
-            <h3>From image masks to measurements</h3>
-            <p>
-              My segmentation work spans two different questions. In atomizer
-              images, how does the distribution of droplet sizes change? In
-              synthetic abdominal images, how closely does a predicted boundary
-              follow a reference mask?
-            </p>
-            <a className="textlink" href="#droplet-demo">
-              Explore the droplet results <FiArrowUpRight />
-            </a>
-            <hr />
-            <small>ICSRF · 2025</small>
-            <h3>Multidimensional Assessment of Drinking Water Scarcity</h3>
-            <p>
-              I studied the social and economic impact of water scarcity using
-              human-centered design and participatory rural appraisal. I
-              authored and presented the work at the International Conference on
-              Sustainable Resilience.
-            </p>
-            <a
-              className="textlink"
-              href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5678442"
-            >
-              Read on SSRN <FiArrowUpRight />
-            </a>
-          </div>
-        </section>
-      </div>
+      <ResearchSection />{" "}
       <section className="wrap block split" id="achievements">
         <h2>
           Achievements<span>.</span>

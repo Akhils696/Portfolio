@@ -312,3 +312,37 @@ html:has(dialog[open]) {
     grid-column: 1/-1;
   }
 }
+.workflow {
+  display: flex;
+  list-style: none;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+  padding: 0;
+  align-items: center;
+}
+.workflow li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+}
+.workflow li:not(:last-child)::after {
+  content: "→";
+  color: var(--ink);
+}
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.detail p {
+  line-height: 1.65;
+}
+.detail .source:focus-visible {
+  outline-offset: 1px;
+}

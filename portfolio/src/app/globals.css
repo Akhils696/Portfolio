@@ -397,7 +397,7 @@ form .pill {
 }
 @media (min-width: 920px) {
   #experience h2,
-  #research h2 {
+  #research .research-title {
     position: sticky;
     align-self: start;
     top: 12vh;
@@ -477,4 +477,41 @@ form .pill {
       }
     }
   }
+}
+
+.research-title p {
+  max-width: 32ch;
+  opacity: 0.9;
+}
+.authors {
+  margin-top: 20px;
+}
+.authors summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.run-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 8%;
+  padding: 24px 0;
+  margin-top: 24px;
+  border-block: 1px solid #ffffff52;
+}
+.run-facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+}
+.run-facts dt {
+  font:
+    400 15px "IBM Plex Sans Variable",
+    sans-serif;
+}
+.run-facts dd {
+  color: #ffd2a3;
+  font: 750 clamp(24px, 2.5vw, 42px) var(--display);
+  letter-spacing: -0.04em;
 }

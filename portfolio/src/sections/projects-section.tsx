@@ -158,15 +158,42 @@ export function ProjectsSection() {
           )}
           <h3>Problem</h3>
           <p>{current.problem}</p>
+          {current.flow && (
+            <ol className="workflow" aria-label="Processing steps">
+              {current.flow.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
+          )}
           <h3>Approach</h3>
           <p>{current.approach}</p>
           <h3>Outcome</h3>
           <p>{current.result}</p>
+          {current.note && (
+            <>
+              <h3>Engineering notes</h3>
+              <p>{current.note}</p>
+            </>
+          )}
           <ul className="tags">
             {current.stack.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
+          {current.sources && (
+            <div className="evidence">
+              {current.sources.map(([label, path]) => (
+                <a
+                  key={path}
+                  className="source"
+                  href={github + current.repo + "/blob/main/" + path}
+                >
+                  {label}
+                  <FiArrowUpRight />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </dialog>
     </section>
