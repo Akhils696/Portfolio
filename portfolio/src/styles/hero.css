@@ -342,3 +342,14 @@ nav a:hover::after {
     right: 33%;
   }
 }
+@media (min-width: 1500px) {
+  .hero {
+    min-height: clamp(50vw, 100svh, 68vw);
+  }
+  .landscape {
+    height: 50vw;
+  }
+  .flock {
+    bottom: 40vw;
+  }
+}

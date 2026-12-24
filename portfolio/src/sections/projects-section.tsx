@@ -9,7 +9,7 @@ export function ProjectsSection() {
   const [current, select] = useState(projects[0]);
   const [filter, setFilter] = useState("All");
   const visible = projects.filter(
-    (_, i) => filter === "All" || (filter === "AI / ML" ? i < 3 : i >= 3),
+    (project) => filter === "All" || project.group === filter,
   );
   return (
     <section id="projects" className="wrap block">
@@ -29,10 +29,10 @@ export function ProjectsSection() {
           ))}
         </div>
       </div>
-      <div className="works">
+      <div className="works" key={filter}>
         {visible.map((p) => (
-          <article key={p.name} className={p.repo ? "featured" : "row"}>
-            {p.repo && <ProjectArt art={p.art} />}
+          <article key={p.name} className={p.art ? "featured" : "row"}>
+            {p.art && <ProjectArt art={p.art} />}
             <div>
               <small>{p.category}</small>
               <h3>

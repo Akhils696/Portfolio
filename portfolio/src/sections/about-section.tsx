@@ -1,3 +1,4 @@
+import { Terrain } from "@/components/terrain";
 import { FiArrowUpRight } from "react-icons/fi";
 const skills = [
   ["Languages", "Python, Java, C, Embedded C, JavaScript, TypeScript, Shell"],
@@ -16,9 +17,12 @@ export function AboutSection() {
     <>
       <div className="tint">
         <section id="about" className="wrap block split">
-          <h2>
-            About me<span>.</span>
-          </h2>
+          <div className="profile-art">
+            <h2>
+              About me<span>.</span>
+            </h2>
+            <Terrain />
+          </div>
           <div>
             <p className="lead">
               I’m a computer science undergraduate at Amrita Vishwa Vidyapeetham
@@ -61,27 +65,29 @@ export function AboutSection() {
           </p>
         </div>
       </section>
-      <section id="research" className="wrap block split">
-        <h2>
-          Research<span>.</span>
-        </h2>
-        <div>
-          <small>ICSRF · 2025</small>
-          <h3>Multidimensional Assessment of Drinking Water Scarcity</h3>
-          <p>
-            I studied the social and economic impact of water scarcity using
-            human-centered design and participatory rural appraisal. I authored
-            and presented the work at the International Conference on
-            Sustainable Resilience.
-          </p>
-          <a
-            className="textlink"
-            href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5678442"
-          >
-            Read on SSRN <FiArrowUpRight />
-          </a>
-        </div>
-      </section>
+      <div className="paper">
+        <section id="research" className="wrap block split">
+          <h2>
+            Research<span>.</span>
+          </h2>
+          <div>
+            <small>ICSRF · 2025</small>
+            <h3>Multidimensional Assessment of Drinking Water Scarcity</h3>
+            <p>
+              I studied the social and economic impact of water scarcity using
+              human-centered design and participatory rural appraisal. I
+              authored and presented the work at the International Conference on
+              Sustainable Resilience.
+            </p>
+            <a
+              className="textlink"
+              href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5678442"
+            >
+              Read on SSRN <FiArrowUpRight />
+            </a>
+          </div>
+        </section>
+      </div>
       <section className="wrap block split" id="achievements">
         <h2>
           Achievements<span>.</span>
@@ -92,8 +98,8 @@ export function AboutSection() {
           <p>B.Tech in Computer Science and Engineering, expected 2028.</p>
           <h3>4 hackathons</h3>
           <p>
-            I worked with teams to build working prototypes at four open
-            hackathons and participated in competitive programming contests.
+            I built prototypes with teammates at four open hackathons and
+            participated in competitive programming contests.
           </p>
         </div>
       </section>

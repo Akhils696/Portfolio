@@ -3,6 +3,7 @@ export const projects = [
     name: "Droplet analysis",
     category: "Computer vision",
     art: "drops",
+    group: "AI / ML",
     summary:
       "Measuring spray droplets across more than 100,000 experimental images.",
     problem:
@@ -18,6 +19,7 @@ export const projects = [
     name: "RAPID-100",
     category: "Speech & NLP",
     art: "signal",
+    group: "AI / ML",
     summary:
       "Turning emergency calls into structured information for dispatchers.",
     problem:
@@ -32,7 +34,7 @@ export const projects = [
   {
     name: "Evo Academy",
     category: "Applied AI",
-    art: "pages",
+    group: "AI / ML",
     summary:
       "A study tool that turns PDFs and class notes into guided practice.",
     problem:
@@ -46,7 +48,7 @@ export const projects = [
   {
     name: "kpr-api",
     category: "Developer tools",
-    art: "api",
+    group: "Systems",
     summary:
       "An interactive workspace for exploring and testing API endpoints.",
     problem:
@@ -60,7 +62,7 @@ export const projects = [
   {
     name: "CyberAgent",
     category: "Systems",
-    art: "network",
+    group: "Systems",
     summary:
       "Coordinating specialized agents for controlled security simulations.",
     problem:

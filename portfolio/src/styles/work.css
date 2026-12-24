@@ -158,3 +158,17 @@ html:has(dialog[open]) {
     gap: 4%;
   }
 }
+.works {
+  animation: rise 0.36s ease both;
+}
+.works button:focus-visible {
+  outline: none;
+}
+@media (max-width: 365px) {
+  .filters {
+    gap: 7px;
+  }
+  .filters button {
+    padding-inline: 12px;
+  }
+}

@@ -4,14 +4,14 @@ The [Next.js app](portfolio/) is the site built for Vercel. The repository also 
 
 ## Run the portfolio
 
-From the repository root, use Node.js 20.9 or later and npm.
+From the repository root, use Node.js 22.12 or later and npm.
 
 ```sh
 npm --prefix portfolio ci
 npm --prefix portfolio run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The portfolio reads its content from [portfolio-data.ts](portfolio/src/data/portfolio-data.ts) and serves the [résumé PDF](portfolio/public/akhil-senthil-resume.pdf) directly. It does not require the Express server. The contact form opens a draft in the visitor's chosen email app.
+Open [localhost:3000](http://localhost:3000). The portfolio reads its content from [portfolio-data.ts](portfolio/src/data/portfolio-data.ts) and [projects.ts](portfolio/src/data/projects.ts) and serves the [résumé PDF](portfolio/public/akhil-senthil-resume.pdf) directly. It does not require the Express server. The contact form opens a draft in the visitor's chosen email app.
 
 ## Check the production build
 
@@ -22,7 +22,7 @@ npm --prefix portfolio run lint
 npm run build
 ```
 
-The build fetches Google Fonts and exports static files to `portfolio/out/`. To preview the export, serve that directory with a static HTTP server. For example, with Python 3 installed, run `python -m http.server 8080 --bind 127.0.0.1 --directory portfolio/out` and open [localhost:8080](http://localhost:8080).
+The build bundles local fonts and exports static files to `portfolio/out/`. To preview the export, serve that directory with a static HTTP server. For example, with Python 3 installed, run `python -m http.server 8080 --bind 127.0.0.1 --directory portfolio/out` and open [localhost:8080](http://localhost:8080).
 
 The [root Vercel configuration](vercel.json) installs and builds inside `portfolio/`. The [app configuration](portfolio/vercel.json) uses paths relative to that folder when it is the Vercel project root.
 

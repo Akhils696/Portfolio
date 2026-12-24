@@ -8,6 +8,7 @@
   --line: #162e522c;
   --display: "Manrope Variable", sans-serif;
   --paper: #fcf9f1;
+  --mist: #ebeef1;
 }
 * {
   box-sizing: border-box;
@@ -151,7 +152,7 @@ h3 {
   border-top: 1px solid var(--line);
 }
 .tint {
-  background: #ebeef1;
+  background: var(--mist);
 }
 small,
 .filters button,
@@ -309,5 +310,77 @@ form .pill {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+.terrain {
+  display: none;
+}
+@media (min-width: 920px) {
+  .profile-art {
+    position: sticky;
+    top: 12vh;
+    align-self: start;
+  }
+  .terrain {
+    display: block;
+    margin-top: 50px;
+    width: 95%;
+  }
+  .entered .terrain path {
+    stroke-dasharray: 1;
+    animation: trace 2.3s ease both;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.paper {
+  background: var(--blue);
+  color: var(--paper);
+}
+.paper small,
+.paper .textlink {
+  color: #ffce99;
+}
+.paper .split p:not(.lead) {
+  color: var(--paper);
+}
+.paper h2 span {
+  color: #ff9052;
+}
+#research h3 {
+  font-size: clamp(1.8rem, 2.8vw, 3.25rem);
+  line-height: 1.17;
+}
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: "";
+    position: fixed;
+    z-index: 9;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--orange);
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll();
+  }
+  @keyframes progress {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    display: none;
   }
 }

@@ -1,38 +1,16 @@
-This is a modern developer portfolio for Akhil Senthil, built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and Three.js.
+# Akhil Senthil — portfolio
 
-## Getting Started
+[Live site](https://akhil-696-portfolio.vercel.app/) · [Repository setup](../README.md)
 
-Run the development server:
+This Next.js App Router project produces a static export. From this directory, run `npm ci`, then `npm run dev`. Before pushing, run `npm audit`, `npm run lint` and `npm run build`. Serve `out/` with a static web server for a production preview.
 
-```bash
-npm run dev
-```
+## Editing the site
 
-Open [http://localhost:3000](http://localhost:3000) to view the portfolio locally.
+- [Project case studies](src/data/projects.ts) include a filter group, technical approach, outcome and stack. Only add a repository slug for a verified public project.
+- [Contact and profile links](src/data/portfolio-data.ts) feed the hero and footer. The form prepares a draft in the visitor's email client.
+- [About and experience](src/sections/about-section.tsx) includes the publication and academic record. Keep it consistent with the [PDF](public/akhil-senthil-resume.pdf).
+- [Global styles](src/app/globals.css) define the palette, layouts and reduced-motion rules. The hero uses a compressed mountain print and SVG birds. The project illustrations and terrain are inline SVG.
 
-## Highlights
+## Release checks
 
-- Futuristic dark UI with glassmorphism, neon accents, and animated section reveals
-- Hero section with a Three.js particle network and terminal-style intro card
-- Featured project filtering across AI, ML, and Systems work
-- Coding profiles, GitHub contribution graph, contact form, and resume download
-
-## Build
-
-Use the production checks before deployment:
-
-```bash
-npm run lint
-npm run build
-```
-
-The app is configured for static export, which makes Vercel deployment straightforward.
-
-## Deploy To Vercel
-
-1. Push this project to GitHub.
-2. Import the repo into Vercel.
-3. Keep the detected framework as `Next.js`.
-4. Deploy with the default settings.
-
-`npm run build` generates the static site in `out/`, which Vercel will serve automatically.
+Verify the Vercel status for the pushed commit and check the live site. Test navigation, project filters, keyboard dismissal of dialogs, the PDF and the email draft on narrow and wide screens. Include a reduced-motion pass.
