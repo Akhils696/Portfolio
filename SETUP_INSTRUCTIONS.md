@@ -1,4 +1,6 @@
-# Setup Instructions - Resume Website
+# Legacy React and Express app — setup
+
+> For the Next.js portfolio deployed on Vercel, follow the [root README](README.md).
 
 ## ⚠️ IMPORTANT: Install Dependencies First!
 

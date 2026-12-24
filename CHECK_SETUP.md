@@ -1,4 +1,6 @@
-# 🔍 Setup Diagnostic Guide
+# Legacy React and Express app — diagnostics
+
+> For the Next.js portfolio deployed on Vercel, follow the [root README](README.md).
 
 ## Current Status Check
 

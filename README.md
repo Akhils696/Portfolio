@@ -1,109 +1,31 @@
-# Resume Website
+# Akhil Senthil's portfolio
 
-A modern, responsive resume website built with React, Node.js, and Express.
+The [Next.js app](portfolio/) is the site built for Vercel. The repository also contains an older React client and Express API. Running `npm run dev` at the repository root starts that older app.
 
-## Features
+## Run the portfolio
 
-- 🎨 Beautiful, modern UI with gradient design
-- 📱 Fully responsive layout
-- ⚡ Fast and lightweight
-- 🔄 RESTful API backend
-- 🎯 Easy to customize
+From the repository root, use Node.js 20.9 or later and npm.
 
-## Project Structure
-
-```
-.
-├── client/          # React frontend
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── App.js
-│   │   └── index.js
-│   └── package.json
-├── server/          # Express backend
-│   ├── index.js
-│   └── package.json
-└── package.json     # Root package.json
+```sh
+npm --prefix portfolio ci
+npm --prefix portfolio run dev
 ```
 
-## Installation
+Open [localhost:3000](http://localhost:3000). The portfolio reads its content from [portfolio-data.ts](portfolio/src/data/portfolio-data.ts) and serves the [résumé PDF](portfolio/public/akhil-senthil-resume.pdf) directly. It does not require the Express server. The contact form opens a draft in the visitor's chosen email app.
 
-1. Install all dependencies:
-```bash
-npm run install-all
-```
+## Check the production build
 
-Or install manually:
-```bash
-npm install
-cd server && npm install
-cd ../client && npm install
-```
+Stop the development server before building. Run these commands from the repository root.
 
-## Running the Application
-
-### Development Mode
-
-Run both frontend and backend concurrently:
-```bash
-npm run dev
-```
-
-Or run them separately:
-```bash
-# Terminal 1 - Backend
-npm run server
-
-# Terminal 2 - Frontend
-npm run client
-```
-
-The application will be available at:
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:5000
-
-### Production Build
-
-1. Build the React app:
-```bash
+```sh
+npm --prefix portfolio run lint
 npm run build
 ```
 
-2. Start the production server:
-```bash
-cd server
-npm start
-```
+The build fetches Google Fonts and exports static files to `portfolio/out/`. To preview the export, serve that directory with a static HTTP server. For example, with Python 3 installed, run `python -m http.server 8080 --bind 127.0.0.1 --directory portfolio/out` and open [localhost:8080](http://localhost:8080).
 
-## Customization
+The [root Vercel configuration](vercel.json) installs and builds inside `portfolio/`. The [app configuration](portfolio/vercel.json) uses paths relative to that folder when it is the Vercel project root.
 
-### Update Resume Data
+## Legacy resume app
 
-Edit the resume data in `server/index.js` in the `/api/resume` endpoint. Update:
-- Personal information
-- Professional summary
-- Work experience
-- Education
-- Skills
-- Projects
-
-### Styling
-
-All component styles are in the `client/src/components/` directory. The main theme colors can be changed in the CSS files:
-- Primary gradient: `#667eea` to `#764ba2`
-- Adjust colors in component CSS files as needed
-
-## Technologies Used
-
-- **Frontend**: React 18, CSS3
-- **Backend**: Node.js, Express
-- **HTTP Client**: Axios
-- **Development**: Concurrently, Nodemon
-
-## License
-
-ISC
-
-
-
+For the older app only, see the [setup guide](SETUP_INSTRUCTIONS.md) and [diagnostics](CHECK_SETUP.md). Its data lives in [server/resumeData.js](server/resumeData.js). Both frontends default to port 3000, so stop one before starting the other.
