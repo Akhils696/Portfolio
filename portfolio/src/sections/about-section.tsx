@@ -1,12 +1,18 @@
 import { Terrain } from "@/components/terrain";
 import { FiArrowUpRight } from "react-icons/fi";
 const skills = [
-  ["Languages", "Python, Java, C, Embedded C, JavaScript, TypeScript, Shell"],
+  [
+    "Languages",
+    "Python, TypeScript, JavaScript, C#, Java, C, Embedded C, Shell",
+  ],
   [
     "AI & machine learning",
-    "Computer vision, NLP, CNNs, retrieval-augmented generation, LLM APIs, SHAP, OpenCV",
+    "Computer vision, NLP, CNNs, retrieval-augmented generation, LLM APIs, SHAP, OpenCV, PyTorch, CUDA",
   ],
-  ["Web & APIs", "React, Next.js, Node.js, Express, FastAPI, REST"],
+  [
+    "Web & APIs",
+    "React, Next.js, Node.js, Express, FastAPI, Flask, .NET, REST",
+  ],
   [
     "Data & tools",
     "PostgreSQL, MongoDB, Weaviate, Milvus, Firebase, Docker, Git, Postman",
@@ -54,14 +60,29 @@ export function AboutSection() {
           Experience<span>.</span>
         </h2>
         <div>
+          <small>Infosys Springboard · Team 1 · 2026</small>
+          <h3>Solution Architect &amp; ML Developer</h3>
+          <a
+            className="textlink"
+            href="https://github.com/Akhils696/Price-Pilot-AI"
+          >
+            PricePilot AI · Team project <FiArrowUpRight />
+          </a>
+          <p>
+            As lead engineer, I worked on how the pricing models connect to the
+            API and dashboard. The team built a simulator for comparing the
+            effects of price, demand and cost changes.
+          </p>
+          <hr />
           <small>May 2025 · Remote</small>
           <h3>Python Development Intern</h3>
           <a className="textlink" href="https://github.com/Akhils696/ShadowFox">
             ShadowFox <FiArrowUpRight />
           </a>
           <p>
-            I broke Python assignments into reusable modules, debugged the
-            individual steps and documented how the pieces fit together.
+            I practiced Python fundamentals through exercises on collections,
+            loops and classes, then applied those skills to a Hangman game and a
+            web scraper.
           </p>
         </div>
       </section>
@@ -71,6 +92,18 @@ export function AboutSection() {
             Research<span>.</span>
           </h2>
           <div>
+            <small>Computer vision · 2026</small>
+            <h3>From image masks to measurements</h3>
+            <p>
+              My segmentation work spans two different questions. In atomizer
+              images, how does the distribution of droplet sizes change? In
+              synthetic abdominal images, how closely does a predicted boundary
+              follow a reference mask?
+            </p>
+            <a className="textlink" href="#droplet-demo">
+              Explore the droplet results <FiArrowUpRight />
+            </a>
+            <hr />
             <small>ICSRF · 2025</small>
             <h3>Multidimensional Assessment of Drinking Water Scarcity</h3>
             <p>

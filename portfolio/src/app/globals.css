@@ -1,3 +1,4 @@
+@import "../styles/demos.css";
 @import "../styles/hero.css";
 @import "../styles/work.css";
 
@@ -382,5 +383,98 @@ form .pill {
 @media (prefers-reduced-motion: reduce) {
   body::before {
     display: none;
+  }
+}
+
+.open-demo {
+  margin-left: 20px;
+}
+.split hr {
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.25;
+  margin: 42px 0;
+}
+@media (min-width: 920px) {
+  #experience h2,
+  #research h2 {
+    position: sticky;
+    align-self: start;
+    top: 12vh;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  #links,
+  #links.open {
+    gap: 18px;
+  }
+  nav a {
+    font-size: 14px;
+  }
+}
+/* Tie the landscape and diagrams to the reader's scroll position. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero {
+      view-timeline-name: --summit;
+    }
+    .landscape img {
+      animation: descent linear both;
+      animation-timeline: --summit;
+      animation-range: exit 0% exit 100%;
+      transform-origin: 74% bottom;
+    }
+    @keyframes descent {
+      to {
+        translate: 0 16%;
+        scale: 1.06;
+      }
+    }
+    .featured .frame,
+    .row .frame {
+      animation: uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+    @keyframes uncover {
+      from {
+        clip-path: inset(12% 5% 12% 5% round 24px);
+        translate: 0 18px;
+      }
+      to {
+        clip-path: inset(0 round 13px);
+        translate: 0 0;
+      }
+    }
+    #about {
+      view-timeline-name: --about;
+    }
+    .terrain circle {
+      animation: sunset linear both;
+      animation-timeline: --about;
+      animation-range: entry 10% exit 80%;
+    }
+    @keyframes sunset {
+      from {
+        translate: -45px 45px;
+      }
+      50% {
+        translate: 0 0;
+      }
+      to {
+        translate: 45px 50px;
+      }
+    }
+    .split dl > div {
+      animation: slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes slide-in {
+      from {
+        translate: -18px 0;
+        opacity: 0.55;
+      }
+    }
   }
 }

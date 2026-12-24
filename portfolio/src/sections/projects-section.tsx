@@ -75,6 +75,11 @@ export function ProjectsSection() {
             <p>{p.summary}</p>
             <div className="meta">
               <span>{p.stack.slice(0, 3).join(" · ")}</span>
+              {p.demo && (
+                <a className="source" href={p.demo}>
+                  Data demo <FiArrowUpRight />
+                </a>
+              )}
               <Source project={p} />
             </div>
           </article>
@@ -134,6 +139,15 @@ export function ProjectsSection() {
           <small>{current.category}</small>
           <h2 id="project-title">{current.name}</h2>
           <Source project={current} />
+          {current.demo && (
+            <a
+              className="source open-demo"
+              href={current.demo}
+              onClick={() => dialog.current?.close()}
+            >
+              Open data demo <FiArrowUpRight />
+            </a>
+          )}
           {current.images && (
             <ProjectGallery key={current.name} images={current.images} />
           )}

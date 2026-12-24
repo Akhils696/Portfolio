@@ -1,0 +1,128 @@
+.demos {
+  position: relative;
+  background: #10284b;
+  color: var(--paper);
+}
+.demos > span {
+  position: absolute;
+  top: 0;
+}
+.demos small,
+.demos .textlink {
+  color: #ffb28c;
+}
+.demos h2 {
+  margin: 12px 0 26px;
+}
+.demos .split p:not(.lead) {
+  color: #e1ebfb;
+  margin: 20px 0;
+}
+.switch {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.switch button {
+  font-weight: 600;
+  padding: 10px 16px;
+  line-height: 1.4;
+  font-size: 15px;
+  border-radius: 24px;
+  border: 1px solid #f9fcff60;
+}
+.switch button:hover {
+  border-color: white;
+}
+.switch button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--paper);
+}
+.plot {
+  background: #193660;
+  border: 1px solid #ffffff30;
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 46px);
+  font-size: 15px;
+  align-self: center;
+  min-width: 0;
+}
+.ranking {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  gap: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.ranking li {
+  display: grid;
+  grid-template-columns: 6.1em 1fr 4em;
+  gap: 10px;
+  align-items: center;
+}
+.ranking b {
+  text-align: right;
+}
+.ranking i {
+  display: block;
+  height: 14px;
+  border-radius: 3px;
+  background: #a8ccff;
+  transition: width 0.55s cubic-bezier(0.15, 0.65, 0.3, 1);
+  transform-origin: left;
+}
+.ranking li:first-child i {
+  background: #ff874c;
+}
+.entered .ranking i {
+  animation: measure 1s ease both;
+}
+@keyframes measure {
+  from {
+    transform: scaleX(0);
+  }
+}
+.reading {
+  display: flex;
+  align-items: baseline;
+  gap: 5px 20px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.reading strong,
+.reading b {
+  font: 700 clamp(20px, 2vw, 30px) var(--display);
+}
+.reading b {
+  color: #ffb28c;
+}
+.series {
+  width: 100%;
+  margin: 24px 0;
+}
+.series polyline {
+  stroke-dasharray: 1;
+  animation: trace 1.1s ease both;
+}
+.plot input {
+  padding: 0;
+  height: 30px;
+  accent-color: #ffad82;
+  cursor: pointer;
+}
+@media (max-width: 460px) {
+  .ranking {
+    font-size: 13px;
+  }
+  .switch button {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+.series text {
+  font:
+    18px "IBM Plex Sans Variable",
+    sans-serif;
+  fill: #d8e6ff;
+}

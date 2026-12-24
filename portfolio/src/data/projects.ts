@@ -10,6 +10,7 @@ export type Project = {
   repo?: string;
   images?: [string, string][];
   featured?: boolean;
+  demo?: string;
   credit?: string;
 };
 export const projects: Project[] = [
@@ -148,6 +149,7 @@ export const projects: Project[] = [
   },
   {
     name: "Airfoil self-noise",
+    demo: "#airfoil-demo",
     category: "Explainable ML · Feb 2026",
     group: "AI / ML",
     repo: "Airfoil-Self-Noise-prediction",
@@ -170,6 +172,7 @@ export const projects: Project[] = [
   },
   {
     name: "Droplet analysis",
+    demo: "#droplet-demo",
     category: "Computer vision",
 
     group: "AI / ML",

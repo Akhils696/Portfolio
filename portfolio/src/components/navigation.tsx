@@ -28,7 +28,7 @@ export function Navigation() {
         {open ? <FiX /> : <FiMenu />}
       </button>
       <div id="links" className={open ? "open" : ""}>
-        {["Home", "Projects", "About", "Experience", "Research"].map(
+        {["Home", "Projects", "Demos", "About", "Experience", "Research"].map(
           (label) => (
             <a
               key={label}

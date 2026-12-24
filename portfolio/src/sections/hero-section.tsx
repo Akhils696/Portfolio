@@ -59,8 +59,9 @@ export function HeroSection() {
           AI/ML Researcher <span>&amp;</span> Full-Stack Developer
         </p>
         <p className="summary">
-          I build software that makes sense of images, speech and text, from
-          droplet analysis to real-time emergency dispatch.
+          I build machine learning tools for real decisions, from measuring
+          spray droplets to forecasting demand and reviewing sensitive
+          documents.
         </p>
         <div className="actions">
           <a href="#projects" className="pill">
