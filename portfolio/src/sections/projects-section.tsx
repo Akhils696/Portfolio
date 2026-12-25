@@ -55,6 +55,11 @@ export function ProjectsSection() {
             {p.images && (
               <div className={"frame " + p.images[0][0]}>
                 <Still image={p.images[0]} />
+                {p.featured && p.images[1] && (
+                  <div className="second-view" aria-hidden="true">
+                    <Still image={p.images[1]} />
+                  </div>
+                )}
               </div>
             )}
             <div className="title">

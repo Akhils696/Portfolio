@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Cableway } from "@/components/cableway";
 import {
   FiArrowDown,
   FiArrowUpRight,
@@ -32,6 +33,7 @@ export function HeroSection() {
           </svg>
         ))}
       </div>
+      <Cableway />
       <header className="wrap">
         <a className="mark" href="#home" aria-label="Akhil Senthil home">
           <svg viewBox="0 0 72 46" aria-hidden="true">
@@ -53,7 +55,7 @@ export function HeroSection() {
           Available for internships
         </div>
         <h1>
-          Akhil Senthil<span>.</span>
+          <b>Akhil</b> <b>Senthil<span>.</span></b>
         </h1>
         <p className="role">
           AI/ML Researcher <span>&amp;</span> Full-Stack Developer
