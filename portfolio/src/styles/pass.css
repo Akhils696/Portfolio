@@ -1,0 +1,149 @@
+.journey {
+  --ride: 0;
+  position: fixed;
+  inset: 9svh auto 7svh min(3.4vw, 72px);
+  z-index: 7;
+  pointer-events: none;
+  width: 2px;
+  background: #6686a870;
+}
+.journey::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fa5f21;
+  transform-origin: top;
+  transform: scaleY(var(--ride));
+}
+.journey i {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  width: clamp(6px, 0.85vw, 12px);
+  aspect-ratio: 1;
+  background: #fbf6ea;
+  border: 1.5px solid #49688f;
+  border-radius: 50%;
+  transition:
+    scale 0.38s,
+    background 0.38s;
+}
+.journey .visited {
+  background: #fc5e1d;
+  border-color: #f9e1c0;
+  scale: 1.22;
+}
+.shuttle {
+  position: absolute;
+  z-index: 1;
+  width: clamp(17px, 5vw, 46px);
+  left: 50%;
+  height: 100%;
+  transform: translate3d(-50%, calc(100% * var(--ride)), 0);
+}
+.shuttle svg {
+  width: 100%;
+  display: block;
+  translate: 0 -9%;
+  filter: drop-shadow(0 2px 2px #11213644);
+  transform-origin: 50% 9%;
+}
+.pass {
+  height: clamp(156px, 21.5vw, 420px);
+  position: relative;
+  overflow: clip;
+}
+.pass svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dawn {
+  background: linear-gradient(#0b1d38, #284e86 56%, #c0d8f0);
+  fill: var(--mist);
+}
+.dusk {
+  background: linear-gradient(var(--paper), #ffdeb0 72%);
+  fill: #0b1d38;
+}
+#demos {
+  background:
+    radial-gradient(ellipse at 80% 35%, #193f70, transparent 62%), #0b1d38;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pass {
+      view-timeline-name: --hills;
+    }
+    .pass :is(.orb, .distant, .near, .gliders, .pines) {
+      animation: crossing linear both;
+      animation-timeline: --hills;
+      animation-range: entry 0% exit 100%;
+    }
+    .orb {
+      --start: translate(-50px, 145px);
+      --end: translate(40px, -38px);
+    }
+    .dusk .orb {
+      --start: translate(-75px, -40px);
+      --end: translate(70px, 154px);
+    }
+    .distant {
+      --start: translate(-50px, 65px);
+      --end: translate(55px, -25px);
+    }
+    .near {
+      --start: translate(65px, 20px);
+      --end: translate(-65px, -16px);
+    }
+    .gliders {
+      --start: translate(-300px, 60px);
+      --end: translate(305px, -30px);
+    }
+    .pines {
+      --start: translate(0, -22px);
+      --end: translate(0, 24px);
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    .shuttle svg {
+      animation: rock linear 12;
+      animation-timeline: scroll();
+    }
+  }
+}
+@keyframes crossing {
+  from {
+    transform: var(--start);
+  }
+  to {
+    transform: var(--end);
+  }
+}
+@keyframes rock {
+  25% {
+    rotate: -9deg;
+  }
+  75% {
+    rotate: 9deg;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .journey {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey .visited {
+    animation: arrival-ring 0.85s ease-out;
+  }
+}
+@keyframes arrival-ring {
+  from {
+    box-shadow: 0 0 0 0 #ff6e2dbb;
+  }
+  to {
+    box-shadow: 0 0 0 clamp(5px, 1.3vw, 20px) #ff6e2d00;
+  }
+}

@@ -1,3 +1,6 @@
+import { Journey } from "@/components/journey";
+import { Ridgeline } from "@/components/ridgeline";
+import "../styles/pass.css";
 import { Demos } from "@/sections/demos";
 import { HeroSection } from "@/sections/hero-section";
 import { ProjectsSection } from "@/sections/projects-section";
@@ -14,9 +17,12 @@ export default function Home() {
         <HeroSection />
         <ProjectsSection />
         <Demos />
+        <Ridgeline />
         <AboutSection />
       </main>
+      <Ridgeline dusk />
       <ContactSection />
+      <Journey />
       <Reveal />
     </>
   );
