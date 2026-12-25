@@ -1,3 +1,4 @@
+import { GitHubActivity } from "@/components/github-activity";
 import { ResearchSection } from "./research-section";
 import { Terrain } from "@/components/terrain";
 import {
@@ -72,6 +73,7 @@ export function AboutSection() {
             </h2>
             <div className="jump">
               <a href="#engineering">Technical skills</a>
+              <a href="#github">GitHub activity</a>
               <a href="#experiments">Experiments</a>
               <a href="#achievements">Achievements</a>
             </div>
@@ -121,6 +123,7 @@ export function AboutSection() {
             })}
           </dl>
         </section>
+        <GitHubActivity />
       </div>
       <section className="wrap block split" id="experience">
         <div className="career-title">
