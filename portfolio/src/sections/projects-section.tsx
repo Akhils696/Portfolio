@@ -30,6 +30,7 @@ export function ProjectsSection() {
   const list = expanded || filter !== "All" ? visible : visible.slice(0, 6);
   return (
     <section id="projects" className="wrap block">
+      <small className="chapter">01 / Portfolio</small>
       <div className="heading">
         <h2>
           Selected projects<span>.</span>
@@ -54,6 +55,12 @@ export function ProjectsSection() {
           <article key={p.name} className={p.featured ? "featured" : "row"}>
             {p.images && (
               <div className={"frame " + p.images[0][0]}>
+                {p.featured && (
+                  <div className="browser-bar" aria-hidden="true">
+                    <i />
+                    {p.name}
+                  </div>
+                )}
                 <Still image={p.images[0]} />
                 {p.featured && p.images[1] && (
                   <div className="second-view" aria-hidden="true">
@@ -80,7 +87,16 @@ export function ProjectsSection() {
             </div>
             <p>{p.summary}</p>
             <div className="meta">
-              <span>{p.stack.slice(0, 3).join(" · ")}</span>
+              <span>
+                {p.stack.slice(0, 3).map((tool) => (
+                  <em key={tool}>{tool}</em>
+                ))}
+              </span>
+              {p.featured && (
+                <strong aria-hidden="true">
+                  View case study <FiArrowUpRight />
+                </strong>
+              )}
               {p.demo && (
                 <a className="source" href={p.demo}>
                   Data demo <FiArrowUpRight />

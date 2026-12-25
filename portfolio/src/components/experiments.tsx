@@ -2,12 +2,13 @@ import { experiments } from "@/data/engineering";
 export function Experiments() {
   return (
     <section className="notebook" id="experiments">
-      <small>Engineering notebook</small>
+      <small className="chapter">02 / Engineering notebook</small>
       <h3>Prototypes &amp; experiments</h3>
       <p>Smaller builds, course work and designs I’m still testing.</p>
       {experiments.map(({ area, studies }, i) => (
         <details key={area} open={i === 0}>
           <summary>
+            <b aria-hidden="true">0{i + 1}</b>
             {area}
             <span>{String(studies.length).padStart(2, "0")}</span>
           </summary>

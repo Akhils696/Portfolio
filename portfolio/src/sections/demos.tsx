@@ -162,7 +162,7 @@ export function Demos() {
       <span id="droplet-demo" />
       <div className="wrap block split">
         <div>
-          <small>Interactive results</small>
+          <small className="chapter">03 / Interactive results</small>
           <h2>
             Data demos<span>.</span>
           </h2>
@@ -196,7 +196,40 @@ export function Demos() {
             View source data <FiArrowUpRight />
           </a>
         </div>
-        {sample === "airfoil" ? <Airfoil /> : <Droplets />}
+        <div className="instrument" key={sample}>
+          <svg viewBox="0 0 480 104" aria-hidden="true" className="schematic">
+            {sample === "airfoil" ? (
+              <>
+                <path fill="#ff955e" d="M95 55 Q112 21 395 68 Q78 81 95 55" />
+                {Array.from({ length: 8 }, (_, i) => (
+                  <path
+                    key={i}
+                    stroke="#93c5ff"
+                    fill="none"
+                    strokeDasharray="18 8"
+                    d={
+                      i < 4
+                        ? `M0 ${22 + i * 9} C100 ${22 + i * 9} 100 ${-27 + i * 15} 250 ${12 + i * 10} S380 ${46 + i * 6} 480 ${46 + i * 6}`
+                        : `M0 ${57 + (i - 4) * 9} C125 ${58 + (i - 4) * 9} 46 ${88 + (i - 4) * 8} 285 ${76 + (i - 4) * 8} L480 ${72 + (i - 4) * 8}`
+                    }
+                  />
+                ))}
+              </>
+            ) : (
+              Array.from({ length: 26 }, (_, i) => (
+                <circle
+                  key={i}
+                  cx={16 + i * 18}
+                  cy={18 + ((i * 47) % 68)}
+                  r={3 + (i % 10)}
+                  stroke="#93c5ff"
+                  fill={i % 5 ? "none" : "#ff955e"}
+                />
+              ))
+            )}
+          </svg>
+          {sample === "airfoil" ? <Airfoil /> : <Droplets />}
+        </div>
       </div>
     </section>
   );

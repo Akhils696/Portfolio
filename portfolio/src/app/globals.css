@@ -3,6 +3,7 @@
 @import "../styles/hero.css";
 @import "../styles/work.css";
 @import "../styles/motion.css";
+@import "../styles/showcase.css";
 
 :root {
   --ink: #101f39;
