@@ -8,7 +8,7 @@ export function ContactSection() {
       <div className="wrap">
         <div className="block split">
           <div>
-            <small>Contact</small>
+            <small className="chapter">09 / Contact</small>
             <h2>
               Let’s talk<span>.</span>
             </h2>
@@ -20,6 +20,7 @@ export function ContactSection() {
           </div>
           <ContactForm email={contactInfo.email} />
         </div>
+        <div className="horizon" aria-hidden="true" />
         <div id="profiles">
           {codingProfiles.map(({ label, href, icon: Icon }) => (
             <a key={label} href={href}>

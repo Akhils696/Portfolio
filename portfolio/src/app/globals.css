@@ -4,6 +4,7 @@
 @import "../styles/work.css";
 @import "../styles/motion.css";
 @import "../styles/showcase.css";
+@import "../styles/journey.css";
 
 :root {
   --ink: #101f39;

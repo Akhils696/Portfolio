@@ -1,0 +1,432 @@
+.tint #about {
+  align-items: center;
+  border: 0;
+}
+#about .profile-art {
+  position: static;
+}
+#about .terrain {
+  display: block;
+  width: min(100%, 460px);
+  margin: 24px auto 0;
+  max-height: 32svh;
+}
+#about .jump a {
+  text-decoration: none;
+  border-bottom: 1px solid #16469b66;
+  padding-block: 6px;
+}
+#about .lead {
+  margin: 0;
+  line-height: 1.26;
+}
+#engineering {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(40px, 5vw, 80px);
+}
+#engineering dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  margin-top: 38px;
+  gap: 0 4%;
+}
+#engineering dl > div {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 0;
+  gap: 12px;
+}
+#engineering dt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.23rem;
+  letter-spacing: -0.035em;
+}
+#engineering dt svg {
+  color: var(--blue);
+  font-size: 24px;
+}
+#engineering dd {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  font-size: 16px;
+}
+#engineering dd a {
+  margin-top: auto;
+  min-height: 40px;
+}
+#engineering dl > div:hover dt svg {
+  color: #b94410;
+}
+@media (min-width: 1100px) {
+  #engineering dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.timeline {
+  position: relative;
+  padding-left: clamp(26px, 4vw, 70px);
+}
+.timeline:before,
+.timeline:after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  inset-block: 12px 0;
+  width: 2px;
+  background: #d6d9dc;
+}
+.timeline:after {
+  background: var(--orange);
+  transform-origin: top;
+}
+.timeline > div {
+  position: relative;
+  padding-bottom: clamp(36px, 6vw, 90px);
+}
+.timeline > div:last-child {
+  padding-bottom: 0;
+}
+.timeline > div:before {
+  content: "";
+  position: absolute;
+  left: calc(0px - clamp(26px, 4vw, 70px));
+  top: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--orange);
+  z-index: 1;
+}
+.timeline h3 {
+  font-size: clamp(1.7rem, 2.6vw, 3rem);
+}
+@media (min-width: 920px) {
+  .career-title {
+    position: sticky;
+    top: 14vh;
+    align-self: start;
+  }
+}
+.paper:has(#research) {
+  background: linear-gradient(120deg, #134594, #102c61);
+}
+#research .scope {
+  display: block;
+  width: min(100%, 440px);
+  margin: 24px auto 0;
+  max-height: 34svh;
+}
+#research .research-title {
+  top: 8vh;
+}
+.studies section + section {
+  border-top: 1px solid #fff4;
+  margin-top: 52px;
+  padding-top: 52px;
+}
+#research .run-facts {
+  border-block: 1px solid #ffffff42;
+  padding: 20px 0;
+  justify-content: space-between;
+  gap: 14px;
+}
+#research .run-facts dd {
+  font-size: clamp(22px, 3vw, 54px);
+}
+#research details {
+  background: #071c423d;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.milestones {
+  display: grid;
+  margin-top: clamp(32px, 5vw, 80px);
+  gap: 36px 4%;
+}
+.milestones > div {
+  border-top: 2px solid var(--ink);
+  padding-top: 24px;
+}
+.milestones > div > svg {
+  color: #b4410f;
+  font-size: 34px;
+}
+#achievements .milestones h3 {
+  margin: 16px 0;
+  font-size: clamp(1.55rem, 2vw, 2.4rem);
+}
+.milestones b {
+  display: inline-block;
+  font-size: clamp(3.8rem, 6vw, 7rem);
+  color: var(--blue);
+  letter-spacing: -0.08em;
+  line-height: 1;
+}
+.milestones p {
+  color: #415068;
+}
+@media (min-width: 900px) {
+  .milestones {
+    grid-template-columns: 0.95fr 1.1fr 1fr;
+  }
+}
+#contact {
+  overflow: clip;
+  background: #0b1d38;
+}
+#contact .split {
+  padding-bottom: 0;
+  border: none;
+}
+#contact h2 {
+  font-size: clamp(3.6rem, 8vw, 8.6rem);
+}
+#contact form {
+  padding: clamp(16px, 3vw, 44px);
+  border-radius: 20px;
+  background: #142e52;
+  border: 1px solid #ffffff25;
+}
+#contact :is(input, textarea, select) {
+  background: #0c2240;
+  border-color: #6581a2;
+  transition: border-color 0.25s;
+}
+#contact label:focus-within span {
+  color: #ffc198;
+}
+#contact form button:hover {
+  background: #ffd6ac;
+}
+#contact .horizon {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: clamp(145px, 26vw, 450px);
+  background: url("/summit.webp") center bottom / cover;
+  mask-image: linear-gradient(transparent, #000 85%);
+  pointer-events: none;
+}
+#contact #profiles {
+  border: 0;
+}
+#contact #profiles a {
+  min-height: 42px;
+}
+@media (max-width: 600px) {
+  #about .terrain {
+    max-height: 190px;
+  }
+  #engineering dl {
+    margin-top: 10px;
+  }
+  #research .scope {
+    max-height: 205px;
+  }
+  #research .run-facts dt {
+    font-size: 13px;
+  }
+  #research .run-facts {
+    gap: 8px;
+  }
+  #contact #profiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #contact #profiles a:last-child {
+    margin: 0;
+  }
+  #contact form button {
+    padding: 0 16px;
+  }
+  #contact .horizon {
+    background-position: 75% bottom;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #about.entered .terrain path {
+    stroke-dasharray: 1;
+    animation: trace 2.1s ease both;
+  }
+  #contact form button {
+    transition:
+      background 0.32s,
+      transform 0.32s;
+  }
+  #engineering dt svg {
+    transition:
+      color 0.3s,
+      rotate 0.3s;
+  }
+  #engineering dl > div:hover dt svg {
+    rotate: -10deg;
+  }
+  #research details[open] p {
+    animation: rise 0.45s ease;
+  }
+  @supports (animation-timeline: view()) {
+    #about .lead {
+      animation: focus-copy linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 38%;
+    }
+    #engineering dl > div {
+      animation: stack-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+    .timeline {
+      view-timeline-name: --career;
+    }
+    .timeline:after {
+      animation: draw-line linear both;
+      animation-timeline: --career;
+      animation-range: entry 20% exit 70%;
+    }
+    .timeline > div:before {
+      animation: pin linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 44%;
+    }
+    #research {
+      view-timeline-name: --study;
+    }
+    .scope .scan,
+    .scope .specimen {
+      animation: sweep linear both;
+      animation-timeline: --study;
+      animation-range: entry 0% exit 100%;
+    }
+    .scope .specimen {
+      animation-name: sample;
+    }
+    .studies section {
+      animation: read-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .milestones > div {
+      animation: medal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    .milestones > div:nth-child(2) {
+      animation-range: entry 0% cover 37%;
+    }
+    .milestones > div:nth-child(3) {
+      animation-range: entry 0% cover 43%;
+    }
+    #contact .horizon {
+      animation: homecoming linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+      transform-origin: 75% bottom;
+    }
+  }
+}
+@keyframes focus-copy {
+  from {
+    opacity: 0.55;
+    translate: 0 20px;
+  }
+}
+@keyframes stack-up {
+  from {
+    opacity: 0.5;
+    translate: 0 26px;
+  }
+}
+@keyframes draw-line {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes pin {
+  from {
+    scale: 0.6;
+    background: var(--paper);
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes sweep {
+  from {
+    translate: 0 -105px;
+  }
+  50% {
+    translate: 0 105px;
+  }
+  to {
+    translate: 0 -105px;
+  }
+}
+@keyframes sample {
+  from {
+    translate: 0 -40px;
+  }
+  to {
+    translate: 0 45px;
+  }
+}
+@keyframes read-in {
+  from {
+    opacity: 0.5;
+    translate: 0 32px;
+  }
+}
+@keyframes medal {
+  from {
+    transform: perspective(850px) rotateY(-12deg);
+    translate: 0 55px;
+    opacity: 0.45;
+  }
+}
+@keyframes homecoming {
+  from {
+    scale: 1.16;
+    translate: 0 25%;
+    opacity: 0.45;
+  }
+  to {
+    scale: 1;
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+#contact form .pill:hover {
+  color: var(--ink);
+}
+.trail {
+  display: none;
+}
+@media (min-width: 920px) and (min-height: 620px) {
+  .career-title .trail {
+    display: block;
+    width: 86%;
+    max-height: 40vh;
+    margin-top: 36px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      #experience {
+        view-timeline-name: --route;
+      }
+      .trail .route {
+        stroke-dasharray: 1;
+        animation: trace linear both;
+        animation-timeline: --route;
+        animation-range: entry 30% exit 40%;
+      }
+    }
+  }
+}
