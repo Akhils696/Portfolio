@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import { FiSend } from "react-icons/fi";
 import "../styles/relay.css";
 
-const Game = dynamic(() => import("./relay-game"), {
+const Game = dynamic(() => import("../game/stormfront"), {
   loading: () => <p>Loading Sky Relay…</p>,
 });
 
@@ -44,6 +44,26 @@ function FlightDialog({ close }: { close: () => void }) {
 
 export function SkyRelay() {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const followLink = () => {
+      if (location.hash === "#stormfront") setOpen(true);
+    };
+    const frame = requestAnimationFrame(followLink);
+    window.addEventListener("hashchange", followLink);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", followLink);
+    };
+  }, []);
+  function close() {
+    if (location.hash === "#stormfront")
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search,
+      );
+    setOpen(false);
+  }
   return (
     <>
       <button
@@ -54,7 +74,7 @@ export function SkyRelay() {
       >
         <FiSend aria-hidden="true" /> Play Sky Relay
       </button>
-      {open && <FlightDialog close={() => setOpen(false)} />}
+      {open && <FlightDialog close={close} />}
     </>
   );
 }

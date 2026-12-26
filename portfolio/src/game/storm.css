@@ -1,0 +1,534 @@
+.relay:has(.hangar, .battle) {
+  background: #08182f;
+  width: min(96vw, 1120px);
+  padding: 0;
+  max-height: 97dvh;
+}
+.relay .exit-flight {
+  z-index: 4;
+  top: 6px;
+  right: 6px;
+  background: #08182f88;
+  color: white;
+}
+.hangar small,
+.storm-choice small {
+  color: #ffb887;
+  letter-spacing: 0.16em;
+  font: 700 12px/1.3 monospace;
+  text-transform: uppercase;
+}
+.storm-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(265px, 43vh, 430px);
+  padding: 5%;
+  background:
+    linear-gradient(90deg, #091933 2%, #0c1f3e80 48%, transparent 78%),
+    radial-gradient(
+      circle at 75% 48%,
+      #ffbe7b 0 13%,
+      #ff9359 13.1% 13.5%,
+      transparent 13.6%
+    ),
+    linear-gradient(170deg, #0c294e 10%, #4a6295 48%, #fd9774 90%);
+}
+.storm-banner::before,
+.storm-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(
+    0 88%,
+    12% 67%,
+    24% 86%,
+    44% 71%,
+    55% 84%,
+    70% 65%,
+    76% 74%,
+    89% 50%,
+    100% 66%,
+    100% 100%,
+    0 100%
+  );
+  background: linear-gradient(140deg, #0c2340, #2d4777);
+}
+.storm-banner::after {
+  clip-path: polygon(
+    0 75%,
+    38% 91%,
+    60% 76%,
+    73% 91%,
+    100% 63%,
+    100% 100%,
+    0 100%
+  );
+  background: linear-gradient(transparent 20%, #08182f);
+}
+.hangar-jet {
+  width: 51%;
+  position: absolute;
+  right: 2%;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: -1;
+}
+.storm-brand {
+  max-width: 53%;
+}
+.storm-brand h2 {
+  font: 800 italic clamp(38px, 6.6vw, 86px)/1.12 var(--display);
+  letter-spacing: -0.075em;
+  color: #fff4db;
+  margin: 8px 0 16px;
+}
+.storm-brand p {
+  max-width: 33ch;
+  font-size: clamp(15px, 1.8vw, 20px);
+  text-shadow: 0 1px 4px #08182f;
+}
+.hangar-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  padding: 3% 5%;
+}
+.ship-list,
+.storm-actions,
+.storm-start,
+.storm-controls,
+.storm-hud,
+.storm-hud button,
+.emp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ship-list {
+  margin: 12px 0;
+  gap: 6px;
+}
+.ship-list button,
+.mods button {
+  background: #102744;
+  border: 1px solid #34516f;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 12px 18px;
+}
+.ship-list button[aria-pressed="true"],
+.mods button:is(:hover, :focus-visible) {
+  background: #1d3a57;
+  border-color: #ffe2b2;
+}
+.ship-list i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  rotate: 45deg;
+  margin-right: 9px;
+}
+.hangar-body p,
+.storm-record,
+.storm-controls,
+.mods span,
+.storm-choice p {
+  color: #bfd3e6;
+  font-size: 15px;
+}
+.storm-record {
+  margin: 0 5%;
+  padding: 18px 0;
+  border-top: 1px solid #36506c;
+  font-variant-numeric: tabular-nums;
+}
+.storm-start {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.storm-start .pill,
+.storm-actions .pill {
+  background: #ff9757;
+  color: #10213a;
+  font-size: 16px;
+  min-height: 50px;
+}
+.storm-start .pill:hover,
+.storm-actions .pill:hover {
+  background: #ffbc81;
+}
+.back-hangar {
+  margin-top: 10px;
+  color: #ffb887;
+}
+.storm-hud {
+  height: 56px;
+  padding: 0 57px 0 18px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.storm-hud strong {
+  display: block;
+  white-space: nowrap;
+}
+.storm-hud button {
+  min-width: 40px;
+  justify-content: center;
+  font-size: 19px;
+}
+.storm-hud b {
+  margin-left: auto;
+  color: #ffca90;
+  white-space: nowrap;
+}
+.storm-hud span {
+  white-space: nowrap;
+}
+.health {
+  margin-top: 5px;
+  height: 5px;
+  background: #263e58;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.health i {
+  height: 100%;
+  display: block;
+  background: #69edc1;
+}
+.storm-field {
+  height: min(74dvh, 680px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.storm-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.storm-field canvas:active {
+  cursor: grabbing;
+}
+.storm-field canvas:focus-visible {
+  outline-offset: -2px;
+  outline-color: #90e4de66;
+}
+.objective,
+.kill-count {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: 12px;
+  background: #08182fde;
+  color: #a2ffe1;
+  font: 600 14px/1.3 var(--display);
+  border-radius: 20px;
+  padding: 7px 15px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.kill-count {
+  left: 14px;
+  bottom: 16px;
+  top: auto;
+  translate: none;
+  color: #ffd1a1;
+}
+.emp {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  border-radius: 50%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  background: #78f1c9;
+  border: 3px solid #ccfff7;
+  color: #0c213c;
+  width: 78px;
+  height: 78px;
+  box-shadow: 0 0 0 5px #09254266;
+  font-weight: 700;
+  touch-action: none;
+}
+.emp svg {
+  font-size: 22px;
+}
+.emp:disabled {
+  background: #122843d9;
+  color: #d6ebff;
+  border-color: #7592ac;
+  cursor: default;
+}
+.storm-controls {
+  justify-content: space-between;
+  padding: 12px 18px;
+  font-size: 14px;
+}
+.flight-stick {
+  position: absolute;
+  translate: -50% -50%;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 1px solid #fff8;
+  background: #08182f33;
+  pointer-events: none;
+}
+.flight-stick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  translate: calc(-50% + var(--dx, 0px)) calc(-50% + var(--dy, 0px));
+  background: #fff9;
+}
+.storm-overlay {
+  position: absolute;
+  inset: 0;
+  background: #03112799;
+  overflow: auto;
+  display: grid;
+  padding: 14px;
+}
+.storm-choice {
+  margin: auto;
+  width: min(100%, 540px);
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 18px;
+  border: 1px solid #ffffff40;
+  background: #091b35;
+}
+.storm-choice h3 {
+  margin: 10px 0;
+}
+.storm-actions,
+.mods {
+  margin-top: 18px;
+}
+.mods {
+  display: grid;
+  gap: 9px;
+}
+.mods button {
+  text-align: left;
+  display: grid;
+  gap: 3px;
+}
+.mods strong {
+  color: #9affdc;
+}
+@media (max-width: 740px) {
+  .hangar-body {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 5% 10px;
+  }
+  .storm-banner {
+    align-items: start;
+    min-height: clamp(255px, 40dvh, 355px);
+    background:
+      radial-gradient(circle at 71% 69%, #ffb05f 0 18%, transparent 18.4%),
+      linear-gradient(165deg, #0b2444 18%, #455787 64%, #ff9956);
+  }
+  .storm-brand {
+    max-width: 100%;
+  }
+  .storm-brand h2 {
+    font-size: clamp(35px, 9.5vw, 56px);
+    margin: 4px 0 8px;
+  }
+  .storm-brand p {
+    font-size: 14px;
+    max-width: 28ch;
+  }
+  .hangar-jet {
+    top: auto;
+    bottom: 1%;
+    right: 4%;
+    translate: none;
+    width: 66%;
+    max-height: 55%;
+    object-fit: contain;
+  }
+  .ship-list button {
+    padding: 10px 4px;
+    flex: 1;
+    font-size: 14px;
+  }
+  .ship-list i {
+    width: 6px;
+    height: 6px;
+    margin-right: 5px;
+  }
+  .storm-start {
+    align-items: stretch;
+  }
+  .storm-record,
+  .hangar-body p {
+    font-size: 13px;
+  }
+  .storm-hud {
+    font-size: 12px;
+    gap: 5px;
+    padding: 0 49px 0 9px;
+  }
+  .storm-hud button {
+    min-width: 32px;
+    padding: 0;
+  }
+  .storm-field {
+    height: calc(95dvh - 107px);
+  }
+  .storm-controls {
+    padding: 9px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .storm-controls span:last-child {
+    display: none;
+  }
+  .emp {
+    width: 68px;
+    height: 68px;
+    font-size: 14px;
+  }
+  .mods button {
+    padding: 10px;
+  }
+  .mods span {
+    font-size: 14px;
+  }
+  .objective {
+    font-size: 13px;
+  }
+}
+@media (max-width: 460px) {
+  .storm-hud span {
+    display: none;
+  }
+}
+@media (max-height: 515px) {
+  .storm-controls,
+  .storm-record {
+    display: none;
+  }
+  .storm-field {
+    height: calc(96dvh - 58px);
+  }
+  .storm-banner {
+    min-height: 135px;
+    padding: 10px 4%;
+    align-items: center;
+  }
+  .storm-brand h2 {
+    margin: 0;
+    font-size: 32px;
+  }
+  .storm-brand p {
+    font-size: 13px;
+  }
+  .hangar-jet {
+    width: 39%;
+    max-height: 100%;
+    right: 5%;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .hangar-body {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 12px 3%;
+  }
+  .ship-list {
+    margin: 6px 0;
+  }
+  .ship-list button {
+    padding: 6px;
+    font-size: 13px;
+  }
+  .storm-start .pill {
+    font-size: 13px;
+    padding: 0 14px;
+  }
+  .storm-choice {
+    padding: 10px 16px;
+  }
+  .mods {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 10px;
+  }
+  .mods button {
+    padding: 6px;
+    font-size: 13px;
+  }
+  .mods span {
+    font-size: 12px;
+  }
+  .storm-choice h3 {
+    margin: 3px 0;
+  }
+  .storm-overlay {
+    padding: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hangar-jet {
+    animation: launch-jet 0.75s ease-out both;
+  }
+  .storm-choice {
+    animation: rise 0.25s ease-out;
+  }
+}
+@keyframes launch-jet {
+  from {
+    transform: translate(-15%, 18%);
+    opacity: 0.25;
+  }
+}
+.ship-list button:disabled {
+  opacity: 0.65;
+  cursor: default;
+  border-style: dashed;
+}
+.storm-record {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  justify-content: space-between;
+}
+.storm-brand {
+  position: relative;
+  z-index: 2;
+}
+.hangar-jet {
+  z-index: 0;
+}
+@media (max-width: 540px) {
+  .ship-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-height: 515px) {
+  .ship-list {
+    display: flex;
+  }
+  .storm-record {
+    display: none;
+  }
+  .ship-list i {
+    display: none;
+  }
+}
