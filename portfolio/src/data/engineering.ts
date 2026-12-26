@@ -34,61 +34,6 @@ export const experiments = [
       ],
     ],
   },
-  {
-    area: "Campus & community",
-    studies: [
-      [
-        "TeamForge",
-        "Course project in development",
-        "A team finder for students looking for collaborators. The plan pairs Next.js and Supabase authentication with Vitest and Playwright checks in GitHub Actions.",
-      ],
-      [
-        "Lost and Found",
-        "Backend prototype",
-        "A Node.js and Express service for campus item reports, with PostgreSQL through Supabase, JWT authentication and Socket.IO updates.",
-      ],
-      [
-        "Ahaar",
-        "Mobile prototype",
-        "A campus delivery app exploring how to package a React interface for Android with Capacitor and Firebase Authentication.",
-      ],
-      [
-        "World Banquet",
-        "Prototype",
-        "I modeled the handoff from food donor to collection agent with Express, MongoDB and Mongoose.",
-      ],
-    ],
-  },
-  {
-    area: "Product design & early builds",
-    studies: [
-      [
-        "Turtle Tribe",
-        "Brand concept",
-        "A menswear concept exploring how product positioning and price ranges could shape a first collection of shirts and T-shirts.",
-      ],
-      [
-        "Clothing storefront",
-        "Design study",
-        "I mapped the journey from sign-in and cart management to orders and Razorpay checkout in a React and Node.js storefront.",
-      ],
-      [
-        "Restaurant reservations",
-        "Interface study",
-        "Menu browsing and reservation pages built around HTML, CSS and JavaScript in Electron.",
-      ],
-      [
-        "Turf booking",
-        "Prototype",
-        "An early React and Firebase study of sign-in and protected booking screens.",
-      ],
-      [
-        "Desktop and Java exercises",
-        "Practice",
-        "I explored a Tkinter interface for the FLAMES name game, drew Java class diagrams in PlantUML and studied the Spring PetClinic sample to learn Spring Boot.",
-      ],
-    ],
-  },
 ];
 
 export const skills = [
