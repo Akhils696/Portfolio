@@ -150,6 +150,7 @@
   gap: 36px 4%;
 }
 .milestones > div {
+  position: relative;
   border-top: 1px solid var(--rule);
   padding-top: 24px;
 }
@@ -250,9 +251,9 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #about.entered .terrain path {
+  #about .terrain.entered path {
     stroke-dasharray: 1;
-    animation: trace 2.1s ease both;
+    animation: trace 1.4s ease both;
   }
   #contact form button {
     transition:
@@ -332,14 +333,14 @@
 }
 @keyframes focus-copy {
   from {
-    opacity: 0.55;
+    opacity: 0.88;
     translate: 0 20px;
   }
 }
 @keyframes stack-up {
   from {
-    opacity: 0.5;
-    translate: 0 26px;
+    opacity: 0.88;
+    translate: 0 14px;
   }
 }
 @keyframes draw-line {
@@ -380,15 +381,14 @@
 }
 @keyframes read-in {
   from {
-    opacity: 0.5;
-    translate: 0 32px;
+    opacity: 0.88;
+    translate: 0 18px;
   }
 }
 @keyframes medal {
   from {
-    transform: perspective(850px) rotateY(-12deg);
-    translate: 0 55px;
-    opacity: 0.45;
+    translate: 0 16px;
+    opacity: 0.88;
   }
 }
 @keyframes homecoming {

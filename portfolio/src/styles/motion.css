@@ -51,9 +51,6 @@
   .gallery a img {
     animation: lift 0.42s ease-out;
   }
-  .featured:nth-child(2).entered {
-    animation-delay: 0.12s;
-  }
   @supports (animation-timeline: view()) {
     .ride,
     .flock svg path {
@@ -124,10 +121,149 @@
 @keyframes headline {
   from {
     translate: 0 0.55em;
-    opacity: 0.35;
+    opacity: 0.88;
   }
   to {
     translate: 0 0;
     opacity: 1;
+  }
+}
+
+/* Linework belongs to the diagrams. Keep the reading column still. */
+:is(.terrain, .trail, .scope) {
+  background:
+    linear-gradient(#7bb1dc10 1px, transparent 1px),
+    linear-gradient(90deg, #7bb1dc10 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+#projects .featured .frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#c7e4ff38 1px, transparent 1px) 0 0 / 14px 14px;
+}
+.milestones > div::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 32px, transparent 32px);
+  transform-origin: left;
+}
+#contact form:focus-within {
+  border-color: #8af4d38c;
+}
+#contact :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .board-view.entered .wiring {
+    stroke-dasharray: 1;
+    animation: trace 1s ease-out backwards;
+  }
+  .milestones > .entered::before {
+    animation: register 0.65s ease-out backwards;
+  }
+  #contact form.entered {
+    animation: connect 0.9s ease-out;
+  }
+  @supports (animation-timeline: view()) {
+    /* A brief signal travels along each project window as it opens. */
+    .featured .browser-bar::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--mint);
+      transform-origin: left;
+      animation: load-project linear both;
+      animation-timeline: --case;
+      animation-range: entry 10% cover 45%;
+    }
+    #engineering dl > div {
+      view-timeline-name: --skill;
+    }
+    #engineering dt svg {
+      animation: compile-icon linear both;
+      animation-timeline: --skill;
+      animation-range: entry 0% cover 30%;
+    }
+    .timeline > div {
+      view-timeline-name: --role;
+    }
+    .timeline > div::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: calc(0px - clamp(26px, 4vw, 70px));
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      animation: checkpoint linear both;
+      animation-timeline: --role;
+      animation-range: entry 14% cover 40%;
+    }
+    .scope {
+      animation: lens-lock linear both;
+      animation-timeline: --study;
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+@keyframes load-project {
+  from {
+    transform: scaleX(0);
+  }
+  78% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes compile-icon {
+  from {
+    transform: scale(0.75);
+    color: var(--accent);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes checkpoint {
+  from {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes lens-lock {
+  from {
+    scale: 0.88;
+  }
+}
+@keyframes register {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes connect {
+  from {
+    box-shadow: inset 3px 0 var(--mint);
+  }
+  to {
+    box-shadow: inset 0 0 transparent;
   }
 }

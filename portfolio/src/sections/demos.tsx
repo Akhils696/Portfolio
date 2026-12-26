@@ -196,8 +196,13 @@ export function Demos() {
             View source data <FiArrowUpRight />
           </a>
         </div>
-        <div className="instrument" key={sample}>
-          <svg viewBox="0 0 480 104" aria-hidden="true" className="schematic">
+        <div className="instrument">
+          <svg
+            viewBox="0 0 480 104"
+            aria-hidden="true"
+            className="schematic"
+            key={sample}
+          >
             {sample === "airfoil" ? (
               <>
                 <path fill="#ff955e" d="M95 55 Q112 21 395 68 Q78 81 95 55" />

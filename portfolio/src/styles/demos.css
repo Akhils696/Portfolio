@@ -75,7 +75,7 @@
 .ranking li:first-child i {
   background: #ff874c;
 }
-.entered .ranking i {
+.instrument.entered .ranking i {
   animation: measure 1s ease both;
 }
 @keyframes measure {

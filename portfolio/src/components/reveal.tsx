@@ -12,7 +12,9 @@ export function Reveal() {
       }),
     );
     document
-      .querySelectorAll(".block,.row,.featured")
+      .querySelectorAll(
+        ".row,.instrument,.board-view,.terrain,.git-calendar,.milestones > div,#contact form",
+      )
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);

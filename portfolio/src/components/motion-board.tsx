@@ -32,7 +32,11 @@ export function MotionBoard() {
           aria-hidden="true"
         >
           <g stroke="#6388b7" strokeWidth="2" fill="none">
-            <path d="M96 61H129L140 72H165M96 84H127L137 94H165M246 83H288L302 69H340" />
+            <path
+              className="wiring"
+              pathLength="1"
+              d="M96 61H129L140 72H165M96 84H127L137 94H165M246 83H288L302 69H340"
+            />
             <path
               className="transfer"
               d="M96 61H129L140 72H165M96 84H127L137 94H165"

@@ -126,7 +126,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .activity.entered .git-calendar g {
+  .git-calendar.entered g {
     animation: illuminate 0.52s ease-out backwards;
   }
   @keyframes illuminate {

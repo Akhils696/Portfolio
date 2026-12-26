@@ -12,6 +12,7 @@ export function Terrain() {
             <path
               key={i}
               pathLength="1"
+              style={{ animationDelay: i * 16 + "ms" }}
               d={`M10 ${y} C90 ${y - 1} ${x - 44} ${y - ridge} ${x} ${y - ridge} S${x + 64} ${y - 18} ${x + 99} ${y - 30} S392 ${y + 3} 450 ${y}`}
             />
           );

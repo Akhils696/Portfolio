@@ -338,7 +338,7 @@ form .pill {
     transform: translateY(24px);
   }
 }
-.entered {
+.row.entered {
   animation: rise 0.65s cubic-bezier(0.22, 0.65, 0.28, 1) both;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -366,10 +366,6 @@ form .pill {
     display: block;
     margin-top: 50px;
     width: 95%;
-  }
-  .entered .terrain path {
-    stroke-dasharray: 1;
-    animation: trace 2.3s ease both;
   }
 }
 @keyframes trace {
