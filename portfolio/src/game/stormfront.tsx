@@ -1,13 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
+  FiAward,
   FiZap,
   FiPause,
   FiVolume2,
   FiVolumeX,
   FiArrowRight,
 } from "react-icons/fi";
-import { Storm, ships, regions, upgrades, type Cue, type Mod } from "./storm";
+import {
+  dist,
+  Storm,
+  ships,
+  regions,
+  upgrades,
+  type Cue,
+  type Mod,
+} from "./storm";
 import { jet, view } from "./paint";
 import "./storm.css";
 
@@ -60,6 +69,7 @@ function snapshot(w: Storm) {
     hp: w.hp,
     max: w.maxHP,
     stage: w.stage,
+    inside: dist(w.player, w.relay) < 85,
     secured: w.secured,
     total: w.progress,
     kills: w.kills,
@@ -243,7 +253,7 @@ function Battle({
       <div className="storm-hud">
         <div>
           <strong>
-            {hud.stage.toString().padStart(2, "0")} /{" "}
+            {hud.stage <= 6 ? hud.stage + "/6" : "∞ " + (hud.stage - 6)} ·{" "}
             {regions[(hud.stage - 1) % 6]}
           </strong>
           <div
@@ -314,16 +324,37 @@ function Battle({
         {playing && (
           <>
             <div className="objective">
-              {hud.boss
-                ? "Titan · " + hud.boss + "%"
-                : "Relays " +
-                  hud.secured +
-                  "/" +
-                  hud.total +
-                  " · " +
-                  (hud.charge
-                    ? "Link " + hud.charge + "%"
-                    : "Hold the green zone")}
+              {hud.boss ? (
+                <>
+                  Dodge &amp; fire · Titan {hud.boss}%
+                  <span className="titan-life">
+                    <i style={{ width: hud.boss + "%" }} />
+                  </span>
+                </>
+              ) : (
+                <>
+                  Relay {hud.secured + 1}/{hud.total} ·{" "}
+                  {hud.inside
+                    ? "Hold position " + hud.charge + "%"
+                    : "Fly into green ring"}
+                </>
+              )}
+              {hud.stage <= 6 && (
+                <div className="flight-route" aria-hidden="true">
+                  {regions.map((region, i) => (
+                    <i
+                      key={region}
+                      className={
+                        i + 1 < hud.stage
+                          ? "done"
+                          : i + 1 === hud.stage
+                            ? "current"
+                            : ""
+                      }
+                    />
+                  ))}
+                </div>
+              )}
             </div>
             <div className="kill-count">
               {hud.kills} down {hud.chain > 1 && " · " + hud.chain + " streak"}
@@ -348,7 +379,44 @@ function Battle({
               <small>
                 Sector {hud.stage} · {hud.points.toLocaleString("en-US")} pts
               </small>
-              {hud.phase === "upgrade" ? (
+              {hud.phase === "won" ? (
+                <div className="victory" role="status">
+                  <FiAward aria-hidden="true" />
+                  <h3>Campaign complete</h3>
+                  <p>All six sectors are online. The storm has cleared.</p>
+                  <dl>
+                    {[
+                      ["Relays", "16/16"],
+                      ["Titans", "2/2"],
+                      [
+                        "Flight time",
+                        Math.floor(world.time / 60) +
+                          ":" +
+                          String(Math.floor(world.time % 60)).padStart(2, "0"),
+                      ],
+                    ].map(([label, value]) => (
+                      <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="storm-actions">
+                    <button className="pill" onClick={hangar}>
+                      Finish
+                    </button>
+                    <button onClick={replay}>Play again</button>
+                    <button
+                      onClick={() => {
+                        world.nextStage();
+                        update();
+                      }}
+                    >
+                      Bonus · Endless
+                    </button>
+                  </div>
+                </div>
+              ) : hud.phase === "upgrade" ? (
                 <>
                   <h3>Choose an upgrade</h3>
                   <p>Relay secured. Pick one for this run.</p>
@@ -365,13 +433,7 @@ function Battle({
                 </>
               ) : (
                 <>
-                  <h3>
-                    {paused
-                      ? "Flight paused"
-                      : hud.phase === "won"
-                        ? "Storm cleared"
-                        : "Ship down"}
-                  </h3>
+                  <h3>{paused ? "Flight paused" : "Ship down"}</h3>
                   <p>
                     {paused
                       ? "Follow the arrow and stay in the green circle. Weapons fire automatically. Dodge red strike zones or pulse just before impact. Gold drops recharge pulse. Green crosses repair hull."
@@ -387,17 +449,10 @@ function Battle({
                       className="pill"
                       onClick={() => {
                         if (paused) pause(false);
-                        else if (hud.phase === "won") {
-                          world.nextStage();
-                          update();
-                        } else replay();
+                        else replay();
                       }}
                     >
-                      {paused
-                        ? "Resume"
-                        : hud.phase === "won"
-                          ? "Fly endless"
-                          : "Retry"}
+                      {paused ? "Resume" : "Retry"}
                     </button>
                     <button onClick={hangar}>Hangar</button>
                   </div>
@@ -461,12 +516,9 @@ export default function Stormfront() {
     <div className="hangar">
       <div className="storm-banner">
         <div className="storm-brand">
-          <small>Sky Relay / 02</small>
+          <small>Sky Relay / 6 sectors</small>
           <h2>Stormfront</h2>
-          <p>
-            Secure six sectors. Bring down two Titans. Survive the endless
-            storm.
-          </p>
+          <p>Link 16 relays. Defeat the Titans in sectors 3 and 6 to win.</p>
         </div>
         <ShipArt id={id} />
       </div>

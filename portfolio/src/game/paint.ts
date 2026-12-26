@@ -62,12 +62,71 @@ const skies = [
 function mod(x: number, d: number) {
   return ((x % d) + d) % d;
 }
+// Bake the orbital artwork once per sector, then scroll it behind the arena.
+function orbitalSky(stage: number) {
+  const layer = document.createElement("canvas");
+  layer.width = 1200;
+  layer.height = 900;
+  const c = layer.getContext("2d")!;
+  const tint = [
+    "#69dfff",
+    "#91afff",
+    "#ff9865",
+    "#d09aff",
+    "#62ffcd",
+    "#ff80ae",
+  ][(stage - 1) % 6];
+  c.translate(600, 450);
+  c.scale(2, 2);
+  c.rotate(stage % 2 ? -0.35 : 0.39);
+  const glow = c.createRadialGradient(0, 0, 110, 0, 0, 218);
+  glow.addColorStop(0, tint + "95");
+  glow.addColorStop(1, tint + "00");
+  c.fillStyle = glow;
+  c.fillRect(-220, -220, 440, 440);
+  function rings(start: number) {
+    for (let j = 0; j < 43; j++) {
+      c.beginPath();
+      c.ellipse(0, 0, 178 + 2 * j, 37 + j * 0.52, 0, start, start + Math.PI);
+      c.strokeStyle =
+        tint + (j % 9 === 0 ? "99" : j > 26 && j < 32 ? "08" : "44");
+      c.lineWidth = j % 9 === 0 ? 1.5 : 0.8;
+      c.stroke();
+    }
+  }
+  rings(Math.PI);
+  c.save();
+  c.beginPath();
+  c.arc(0, 0, 130, 0, tau);
+  c.clip();
+  c.fillStyle = tint;
+  c.fillRect(-130, -130, 260, 260);
+  for (let j = -145; j < 160; j += 3) {
+    c.beginPath();
+    c.ellipse(0, j, 132, 24, 0, 0, Math.PI);
+    c.strokeStyle = j % 7 === 0 ? "#ffffee44" : "#05133235";
+    c.lineWidth = 2 + 2 * Math.sin(j * stage);
+    c.stroke();
+  }
+  const shade = c.createRadialGradient(46, 56, 20, 0, 0, 131);
+  shade.addColorStop(0, "#030a1aff");
+  shade.addColorStop(0.7, "#071631e8");
+  shade.addColorStop(0.97, "#10194140");
+  shade.addColorStop(1, "#fffceeaa");
+  c.fillStyle = shade;
+  c.fillRect(-132, -132, 264, 264);
+  c.restore();
+  rings(0);
+  return layer;
+}
 export function view(canvas: HTMLCanvasElement, world: Storm, id: number) {
   const c = canvas.getContext("2d")!;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let w = 0,
     h = 0,
     scale = 1;
+  let planet: HTMLCanvasElement | undefined;
+  let sector = 0;
   function resize() {
     const ratio = Math.min(devicePixelRatio, 2),
       rect = canvas.getBoundingClientRect();
@@ -147,23 +206,19 @@ export function view(canvas: HTMLCanvasElement, world: Storm, id: number) {
       );
     }
     c.save();
-    // Contour lines scroll beneath the arena at a slower altitude.
-    if (!reduce) c.translate(-mod(p.x * 0.22, 530), -mod(p.y * 0.22, 530));
-    c.strokeStyle = "#aedaff17";
-    c.lineWidth = 1.3;
-    for (let x = 0; x < w + 560; x += 530)
-      for (let y = 0; y < h + 560; y += 530) {
-        c.save();
-        c.translate(x, y);
-        c.rotate(-0.6);
-        for (let k = 0; k < 8; k++) {
-          const r = 40 + 15 * k;
-          c.beginPath();
-          c.ellipse(k * 4, 0, r * 1.37, r * 0.76, 0, 0, tau);
-          c.stroke();
-        }
-        c.restore();
-      }
+    if (!planet || sector !== world.stage) {
+      sector = world.stage;
+      planet = orbitalSky(sector);
+    }
+    const drift = reduce ? 0 : 1;
+    c.globalAlpha = 0.72;
+    c.drawImage(
+      planet,
+      w * (sector % 2 ? 0.21 : 0.79) - 300 - 65 * drift * Math.sin(p.x / 800),
+      h * 0.36 - 225 - 55 * drift * Math.sin(p.y / 800),
+      600,
+      450,
+    );
     c.restore();
     c.save();
     c.translate(w / 2 - p.x, h / 2 - p.y);
@@ -189,6 +244,28 @@ export function view(canvas: HTMLCanvasElement, world: Storm, id: number) {
         line(offset(p, bearing, 44), relay, "#94ffdc99", 2);
         c.setLineDash([]);
       }
+      c.save();
+      c.translate(relay.x, relay.y);
+      c.rotate(reduce ? 0 : t * 0.54);
+      c.strokeStyle = "#72ffe7";
+      c.lineWidth = 3;
+      for (let i = 0; i < 4; i++) {
+        c.rotate(tau / 4);
+        c.beginPath();
+        c.arc(0, 0, 105, 0, 0.9);
+        c.stroke();
+        circle(105, 0, 4, "#edfffc");
+        c.beginPath();
+        c.moveTo(24, 0);
+        c.lineTo(43, 0);
+        c.lineTo(57, 14);
+        c.lineTo(72, 14);
+        c.strokeStyle = "#94ffdf60";
+        c.stroke();
+        c.strokeStyle = "#72ffe7";
+        circle(72, 14, 3, "#afffe7");
+      }
+      c.restore();
       circle(relay.x, relay.y, 85, "#49ffd622");
       circle(relay.x, relay.y, 85, "#81ffe888", 3);
       circle(relay.x, relay.y, 85, "#a3ffcf", 8, world.charge);
@@ -243,6 +320,21 @@ export function view(canvas: HTMLCanvasElement, world: Storm, id: number) {
       c.translate(e.x, e.y);
       c.rotate(e.angle);
       const r = e.radius;
+      if (e.kind === "titan") {
+        c.save();
+        c.rotate(reduce ? 0 : -t);
+        for (let i = 0; i < 6; i++) {
+          c.rotate(tau / 6);
+          c.fillStyle = "#301438";
+          c.strokeStyle = tint;
+          c.lineWidth = 2;
+          const plate = new Path2D("M35 -18 L49 -22 57 -12 54 9 44 17 34 16Z");
+          c.fill(plate);
+          c.stroke(plate);
+          circle(48, 0, 4, "#fff1cd");
+        }
+        c.restore();
+      }
       if (e.kind === "titan" || e.kind === "gunner") {
         circle(0, 0, r, "#211936");
         circle(0, 0, r, tint, 3);
@@ -300,6 +392,17 @@ export function view(canvas: HTMLCanvasElement, world: Storm, id: number) {
       const o = world.wing(i);
       circle(o.x, o.y, 7, "#c1a7ff");
       circle(o.x, o.y, 4, "#122442");
+    }
+    if (!reduce && Math.hypot(p.vx, p.vy) > 60) {
+      for (const side of [-1, 1]) {
+        const wing = offset(p, p.angle + side * 2.34, 19);
+        line(
+          wing,
+          { x: wing.x - p.vx * 0.25, y: wing.y - p.vy * 0.25 },
+          ships[id].color + "66",
+          3,
+        );
+      }
     }
     jet(c, id, p.x, p.y, p.angle, 1, reduce ? 0 : t);
     if (world.damageTime > 0) {

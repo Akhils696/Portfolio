@@ -68,6 +68,13 @@ test("a full seeded campaign reaches both Titans and carries upgrades into endle
   assert.deepEqual([...bosses], [3, 6]);
   assert.equal(game.phase, "won");
   assert.equal(relays, 16);
+  // The campaign stays finished until the pilot chooses bonus flight.
+  const finalScore = game.points;
+  const finalTime = game.time;
+  game.step(tick, idle);
+  assert.equal(game.phase, "won");
+  assert.equal(game.points, finalScore);
+  assert.equal(game.time, finalTime);
   const loadout = { ...game.mods };
   game.nextStage();
   assert.equal(game.stage, 7);

@@ -532,3 +532,90 @@
     display: none;
   }
 }
+
+.flight-route,
+.titan-life {
+  display: flex;
+  gap: 4px;
+  margin: 5px auto 1px;
+}
+.flight-route i,
+.titan-life {
+  height: 4px;
+  background: #40526d;
+  border-radius: 4px;
+  flex: 1;
+}
+.flight-route i:nth-child(3n) {
+  border-right: 3px solid #ff9b78;
+}
+.flight-route .done {
+  background: #68ecc9;
+}
+.flight-route .current {
+  background: #fff5ce;
+  box-shadow: 0 0 8px #ffd592;
+}
+.titan-life i {
+  background: #ff5373;
+}
+.storm-choice:has(.victory) {
+  text-align: center;
+  border-color: #f5be75;
+  background: radial-gradient(ellipse at top, #384067, #0a1730 70%);
+}
+.victory > svg {
+  margin: 18px auto 0;
+  display: block;
+  font-size: 60px;
+  color: #ffcf84;
+  filter: drop-shadow(0 0 14px #ffab5377);
+}
+.victory dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 20px 0;
+  border-block: 1px solid #ffffff30;
+  padding: 12px 0;
+}
+.victory dl > div {
+  display: block;
+  padding: 0;
+  text-align: center;
+}
+.victory dt {
+  font: 12px monospace;
+  color: #abeedc;
+}
+.victory dd {
+  color: #fff4db;
+  font: 700 20px var(--display);
+  margin: 4px 0 0;
+}
+.victory .storm-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .victory > svg {
+    animation: badge-arrive 0.75s cubic-bezier(0.25, 1.6, 0.5, 1);
+  }
+  @keyframes badge-arrive {
+    from {
+      opacity: 0;
+      transform: scale(0.3) rotate(-35deg);
+    }
+  }
+}
+
+@media (max-height: 515px) {
+  .victory > svg, .victory p {
+    display: none;
+  }
+  .victory dl, .victory .storm-actions {
+    margin: 8px 0 0;
+  }
+  .victory dl {
+    padding: 5px 0;
+  }
+}
