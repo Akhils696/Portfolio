@@ -1,3 +1,4 @@
+import { SkyRelay } from "@/components/sky-relay";
 import Image from "next/image";
 import { Cableway } from "@/components/cableway";
 import {
@@ -82,6 +83,7 @@ export function HeroSection() {
           <a href={"mailto:" + contactInfo.email} aria-label="Email Akhil">
             <FiMail />
           </a>
+          <SkyRelay />
         </div>
       </div>
     </section>

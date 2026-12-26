@@ -1,0 +1,200 @@
+.hero .launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  min-height: 42px;
+  border: 1px solid #11284650;
+  border-radius: 30px;
+  font: 750 14px var(--display);
+  white-space: nowrap;
+}
+.launch svg {
+  font-size: 18px;
+  color: #ae390f;
+}
+.launch:hover {
+  background: var(--ink);
+  color: white;
+}
+.launch:hover svg {
+  color: #ff925e;
+  transform: translate(2px, -2px);
+}
+@media (max-width: 430px) {
+  .hero .socials {
+    gap: 14px;
+  }
+  .hero .launch {
+    font-size: 13px;
+    gap: 6px;
+    padding: 8px 11px;
+  }
+}
+@media (max-width: 355px) {
+  .hero .socials {
+    gap: 10px;
+  }
+}
+dialog.relay {
+  width: min(94vw, 960px);
+  max-height: 96dvh;
+  background: #0e2240;
+  color: #fff2dd;
+  padding: clamp(10px, 2vw, 22px);
+  font:
+    500 16px/1.4 "IBM Plex Sans Variable",
+    sans-serif;
+  border: 1px solid #fff3;
+  box-shadow: 0 28px 100px #0005;
+}
+.relay::backdrop {
+  background: #051426d9;
+}
+.relay button {
+  min-height: 42px;
+}
+.relay button:focus-visible,
+.relay canvas:focus-visible {
+  outline: 2px solid #ffb878;
+  outline-offset: 1px;
+}
+.exit-flight {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border-radius: 50%;
+  width: 42px;
+  font-size: 26px;
+  line-height: 1;
+}
+.exit-flight:hover,
+.flight-hud button:hover {
+  background: #ffffff19;
+}
+.flight-heading,
+.flight-hud,
+.flight-instructions,
+.flight-actions,
+.courses {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.flight-heading {
+  min-height: 42px;
+  padding-right: 46px;
+}
+.flight-heading h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+.flight-heading > span,
+.flight-instructions strong {
+  color: #ffbb87;
+  font-size: 14px;
+}
+.flight-hud {
+  min-height: 47px;
+  gap: clamp(8px, 2.5vw, 30px);
+  font-size: clamp(12px, 1.7vw, 16px);
+  font-variant-numeric: tabular-nums;
+}
+.flight-hud button {
+  margin-left: auto;
+  border-radius: 9px;
+  padding: 0 8px;
+  color: #ffc997;
+}
+.airspace {
+  position: relative;
+  isolation: isolate;
+}
+.airspace canvas {
+  width: 100%;
+  height: clamp(260px, 55dvh, 480px);
+  display: block;
+  border-radius: 13px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.flight-menu {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(94%, 390px);
+  background: #0b203ef5;
+  border: 1px solid #fff3;
+  border-radius: 18px;
+  text-align: center;
+  padding: clamp(13px, 2vw, 26px);
+}
+.flight-menu h3 {
+  font-size: clamp(21px, 3vw, 30px);
+}
+.flight-menu p {
+  margin: 10px auto 16px;
+  color: #d1e4fc;
+  max-width: 33ch;
+  font-size: clamp(14px, 1.6vw, 16px);
+}
+.courses {
+  gap: 3px;
+  background: #06172f;
+  border-radius: 12px;
+  padding: 3px;
+  margin-bottom: 14px;
+}
+.courses button {
+  flex: 1;
+  border-radius: 10px;
+  font-size: clamp(12px, 1.5vw, 15px);
+  padding: 0 3px;
+}
+.courses button[aria-pressed="true"] {
+  background: #315587;
+}
+.flight-actions {
+  justify-content: center;
+  gap: 16px;
+}
+.flight-actions .pill {
+  padding: 0 18px;
+  background: #ff914d;
+  color: #102341;
+  min-height: 45px;
+}
+.flight-actions .pill:hover {
+  background: #ffb989;
+}
+.flight-instructions {
+  font-size: 14px;
+  padding-top: 12px;
+  color: #d9e6ff;
+  justify-content: space-between;
+}
+.flight-instructions strong {
+  white-space: nowrap;
+}
+@media (max-height: 510px) {
+  .relay .flight-heading {
+    display: none;
+  }
+  .flight-hud {
+    padding-right: 46px;
+    min-height: 42px;
+  }
+  .airspace canvas {
+    height: max(208px, calc(96dvh - 110px));
+  }
+  .flight-menu {
+    padding: 8px 16px;
+  }
+  .flight-menu p,
+  .courses {
+    margin: 5px auto;
+  }
+  .flight-instructions {
+    padding-top: 6px;
+  }
+}
