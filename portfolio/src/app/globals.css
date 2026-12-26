@@ -7,6 +7,14 @@
 @import "../styles/journey.css";
 
 :root {
+  --night: #091729;
+  --surface: #10253b;
+  --panel: #132d46;
+  --primary: #fff8eb;
+  --secondary: #c5d6ea;
+  --mint: #8af4d3;
+  --accent: #ff9355;
+  --rule: #91bde53d;
   --ink: #101f39;
   --blue: #16469b;
   --orange: #fc5014;
@@ -24,10 +32,37 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--night);
   font:
     400 17px/1.6 "IBM Plex Sans Variable",
     sans-serif;
+}
+/* The arcade inside the hero keeps its own palette. */
+main > :not(.hero), #contact {
+  --blue: var(--mint);
+  --orange: var(--accent);
+  --line: var(--rule);
+  --mist: #0d2035;
+  color: var(--primary);
+  color-scheme: dark;
+}
+#projects, #experience {
+  --paper: var(--night);
+  --ink: var(--primary);
+}
+#projects .pill:not(.outline), #contact form .pill {
+  color: var(--night);
+  background: var(--accent);
+}
+#projects .pill:hover, #contact form .pill:hover {
+  color: var(--night);
+  background: #ffb487;
+}
+main small {
+  color: var(--mint);
+}
+main :focus-visible, #contact :focus-visible {
+  outline-color: var(--accent);
 }
 ::selection {
   background: #ffc899;
@@ -173,7 +208,7 @@ small,
 .detail p,
 .works p,
 dd {
-  color: #415068;
+  color: var(--secondary);
 }
 .split p {
   margin-top: 16px;
@@ -346,15 +381,15 @@ form .pill {
   }
 }
 .paper {
-  background: var(--blue);
-  color: var(--paper);
+  background: var(--surface);
+  color: var(--primary);
 }
 .paper small,
 .paper .textlink {
-  color: #ffce99;
+  color: var(--mint);
 }
 .paper .split p:not(.lead) {
-  color: var(--paper);
+  color: var(--secondary);
 }
 .paper h2 span {
   color: #ff9052;

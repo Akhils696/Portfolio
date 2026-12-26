@@ -133,19 +133,19 @@ export function AboutSection() {
           </h2>
           <svg className="trail" viewBox="0 0 420 300" aria-hidden="true">
             <path
-              fill="#dee7f2"
+              fill="#89a8c7"
               d="M0 280 90 130 158 190 246 69 330 155 373 115 420 224V280Z"
             />
             <path
-              fill="#b1c9e6"
+              fill="#4c7197"
               d="M0 280 90 130 77 239 156 197 246 69 204 198 303 143 420 248V280Z"
             />
             <path
-              fill="#315e9d"
+              fill="#31587e"
               d="M0 280 91 224 171 251 346 69 420 143V280Z"
             />
             <path
-              fill="#15386d"
+              fill="#183858"
               d="M101 280 229 224 346 69 317 217 420 143V280Z"
             />
             <path

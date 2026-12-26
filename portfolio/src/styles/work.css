@@ -18,11 +18,11 @@
   font-size: 12px;
 }
 .filters button:hover {
-  background: #e4e9ee;
+  background: var(--panel);
 }
 .filters button[aria-pressed="true"] {
-  background: var(--ink);
-  color: white;
+  background: var(--mint);
+  color: var(--night);
 }
 .works {
   display: grid;
@@ -115,7 +115,7 @@ html:has(dialog[open]) {
   margin: 24px 0;
 }
 .tags li {
-  background: #e6ebf2;
+  background: var(--panel);
   color: var(--blue);
   padding: 4px 12px;
   border-radius: 12px;
@@ -198,7 +198,7 @@ html:has(dialog[open]) {
   justify-content: space-between;
   font-size: 14px;
   padding-top: 12px;
-  color: #415068;
+  color: var(--secondary);
 }
 .featured .meta {
   margin-top: auto;
@@ -263,8 +263,8 @@ html:has(dialog[open]) {
   position: absolute;
   bottom: 10px;
   right: 10px;
-  background: var(--ink);
-  color: white;
+  background: var(--mint);
+  color: var(--night);
   width: 36px;
   height: 36px;
   padding: 9px;
@@ -273,7 +273,7 @@ html:has(dialog[open]) {
 .gallery figcaption {
   font-size: 15px;
   margin: 12px 0;
-  color: #415068;
+  color: var(--secondary);
 }
 .pager {
   gap: 14px;
@@ -285,7 +285,7 @@ html:has(dialog[open]) {
   border-radius: 50%;
 }
 .pager button:hover {
-  background: #dde8f1;
+  background: var(--panel);
 }
 @media (min-width: 750px) {
   .works {

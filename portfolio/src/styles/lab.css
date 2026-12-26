@@ -4,7 +4,7 @@
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 78% 75%, #163d60, transparent 58%), #091729;
+    radial-gradient(ellipse at 78% 75%, #163d60, transparent 58%), var(--night);
   color: #fff8eb;
   display: flex;
   flex-direction: column;
@@ -68,7 +68,7 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  color: #8af4d3;
+  color: var(--mint);
   font: 600 clamp(12px, 1.1vw, 16px)/1.5 var(--mono);
 }
 .available i {
@@ -132,7 +132,7 @@
   background: #244669;
 }
 .hero .launch {
-  background: #ff9355;
+  background: var(--accent);
   color: #0b1930;
   box-shadow:
     0 4px 0 #c55726,
@@ -166,7 +166,7 @@
   color: #e2efff;
 }
 .hero .socials a:hover {
-  color: #8af4d3;
+  color: var(--mint);
 }
 .hero .resume-link {
   font: 650 15px var(--display);
@@ -217,7 +217,7 @@
   border-bottom: 2px solid transparent;
 }
 .console-tabs button[aria-pressed="true"] {
-  border-color: #ff9355;
+  border-color: var(--accent);
   color: #ffb28a;
 }
 .console-tabs button:hover,
@@ -333,12 +333,12 @@
   width: auto;
   height: auto;
   background: none;
-  color: #c65216;
+  color: var(--accent);
   font-size: 1.18em;
   letter-spacing: -0.15em;
 }
-:is(.demos, .paper, footer) .chapter::before {
-  color: #ffad7e;
+main .chapter, #contact .chapter {
+  color: var(--mint);
 }
 .works em,
 .filters button,

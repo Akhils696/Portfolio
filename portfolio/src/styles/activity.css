@@ -3,7 +3,7 @@
 }
 .git-panel {
   padding: clamp(18px, 4vw, 65px);
-  background: #10294e;
+  background: var(--night);
   color: #fff5de;
   border-radius: clamp(18px, 2vw, 32px);
   font-variant-numeric: tabular-nums;

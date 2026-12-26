@@ -29,7 +29,7 @@ export function ResearchSection() {
               strokeDasharray="1 6"
               strokeWidth="5"
             />
-            <circle cx="195" cy="140" r="120" fill="#112f65" />
+            <circle cx="195" cy="140" r="120" fill="#0b2036" />
             <g clipPath="url(#lens)">
               <g className="specimen">
                 {Array.from({ length: 42 }, (_, i) => (
@@ -38,7 +38,7 @@ export function ResearchSection() {
                     cx={70 + ((i * 73) % 250)}
                     cy={12 + ((i * 47) % 260)}
                     r={3 + ((i * 17) % 15)}
-                    fill="#5895ef44"
+                    fill="#63e2c233"
                   />
                 ))}
               </g>

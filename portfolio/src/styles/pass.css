@@ -59,16 +59,16 @@
   height: 100%;
 }
 .dawn {
-  background: linear-gradient(#0b1d38, #284e86 56%, #c0d8f0);
+  background: linear-gradient(var(--night), #244764 70%);
   fill: var(--mist);
 }
 .dusk {
-  background: linear-gradient(var(--paper), #ffdeb0 72%);
-  fill: #0b1d38;
+  background: linear-gradient(var(--night), #47374a 78%);
+  fill: var(--night);
 }
 #demos {
   background:
-    radial-gradient(ellipse at 80% 35%, #193f70, transparent 62%), #0b1d38;
+    radial-gradient(ellipse at 80% 35%, #173753, transparent 62%), var(--night);
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

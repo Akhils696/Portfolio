@@ -9,7 +9,7 @@
 }
 .demos small,
 .demos .textlink {
-  color: #ffb28c;
+  color: var(--mint);
 }
 .demos h2 {
   margin: 12px 0 26px;
@@ -36,7 +36,7 @@
 }
 .switch button[aria-pressed="true"] {
   color: var(--ink);
-  background: var(--paper);
+  background: var(--mint);
 }
 .plot {
   background: #193660;
@@ -95,7 +95,7 @@
   font: 700 clamp(20px, 2vw, 30px) var(--display);
 }
 .reading b {
-  color: #ffb28c;
+  color: var(--mint);
 }
 .series {
   width: 100%;

@@ -23,20 +23,20 @@ export function Ridgeline({ dusk = false }: { dusk?: boolean }) {
         </g>
         <g className="distant">
           <path
-            fill="#6589ba"
+            fill="#365978"
             d="M-100 180 86 77 220 183 407 63 568 170 710 100 777 136 932 59 1104 178 1320 52 1540 166V380H-100Z"
           />
           <path
-            fill="#dbe9f6"
+            fill="#93b5ce"
             d="M320 119 407 63 464 101 423 92 409 108 393 86ZM845 102 932 59 1003 108 953 88 937 99 921 78ZM1245 96 1320 52 1390 88 1331 75 1315 90 1292 78Z"
           />
         </g>
         <path
           className="near"
-          fill="#294f82"
+          fill="#193852"
           d="M-120 139 147 218 237 170 450 221 618 152 749 203 832 158 974 212 1120 136 1267 193 1540 98V380H-120Z"
         />
-        <g className="gliders" fill={dusk ? "#10294e" : "#fff4db"}>
+        <g className="gliders" fill="#c5d6ea">
           {[0, 1, 2, 3, 4].map((i) => (
             <path
               key={i}

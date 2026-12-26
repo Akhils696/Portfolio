@@ -10,7 +10,7 @@
   letter-spacing: -0.045em;
 }
 .motion-board p {
-  color: #415068;
+  color: var(--secondary);
   max-width: 44ch;
   font-size: 16px;
 }
@@ -22,7 +22,7 @@
   padding: clamp(12px, 1.7vw, 26px);
   background:
     radial-gradient(#85b7f421 1px, transparent 1px) 0 0 / 14px 14px,
-    #10294e;
+    var(--night);
   border-radius: 16px;
   color: #e2efff;
 }
