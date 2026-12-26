@@ -1,3 +1,4 @@
+import { ProfileConsole } from "@/components/profile-console";
 import { SkyRelay } from "@/components/sky-relay";
 import Image from "next/image";
 import { Cableway } from "@/components/cableway";
@@ -50,41 +51,47 @@ export function HeroSection() {
           Let’s talk <FiArrowUpRight />
         </a>
       </header>
-      <div className="wrap intro">
-        <div className="available">
-          <i />
-          Available for internships
-        </div>
-        <h1>
-          <b>Akhil</b> <b>Senthil<span>.</span></b>
-        </h1>
-        <p className="role">
-          AI/ML Researcher <span>&amp;</span> Full-Stack Developer
-        </p>
-        <p className="summary">
-          I’m a CSE student at Amrita, Coimbatore. I build machine learning
-          tools to measure spray droplets, forecast demand and flag sensitive
-          text.
-        </p>
-        <div className="actions">
-          <a href="#projects" className="pill">
-            View projects <FiArrowDown />
-          </a>
-          <a className="pill outline" href={heroContent.resumeHref} download>
-            Résumé <FiDownload />
-          </a>
-        </div>
-        <div className="socials">
-          {codingProfiles.slice(0, 2).map(({ icon: Icon, label, href }) => (
-            <a key={label} href={href} aria-label={label}>
-              <Icon aria-hidden="true" />
+      <div className="wrap lab">
+        <div className="intro">
+          <div className="available">
+            <i />
+            CSE student · Open to internships
+          </div>
+          <h1>
+            <b>Akhil</b>{" "}
+            <b>
+              Senthil<span>.</span>
+            </b>
+          </h1>
+          <p className="role">
+            AI/ML Researcher <span>&amp;</span> Full-Stack Developer
+          </p>
+          <p className="summary">
+            I study Computer Science and Engineering at Amrita, Coimbatore. I
+            build tools to measure spray droplets, forecast demand and flag
+            sensitive text.
+          </p>
+          <div className="actions">
+            <a href="#projects" className="pill">
+              View projects <FiArrowDown />
             </a>
-          ))}
-          <a href={"mailto:" + contactInfo.email} aria-label="Email Akhil">
-            <FiMail />
-          </a>
-          <SkyRelay />
+            <SkyRelay />
+          </div>
+          <div className="socials">
+            <a className="resume-link" href={heroContent.resumeHref} download>
+              Résumé <FiDownload />
+            </a>
+            {codingProfiles.slice(0, 2).map(({ icon: Icon, label, href }) => (
+              <a key={label} href={href} aria-label={label}>
+                <Icon aria-hidden="true" />
+              </a>
+            ))}
+            <a href={"mailto:" + contactInfo.email} aria-label="Email Akhil">
+              <FiMail />
+            </a>
+          </div>
         </div>
+        <ProfileConsole />
       </div>
     </section>
   );

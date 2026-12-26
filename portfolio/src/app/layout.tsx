@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/ibm-plex-sans";
 import "./globals.css";
+import "../styles/lab.css";
 
 export const metadata: Metadata = {
   title: "Akhil Senthil | AI/ML Researcher & Full-Stack Developer",

@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
-import { FiSend } from "react-icons/fi";
+import { LuGamepad2 } from "react-icons/lu";
 import "../styles/relay.css";
 
 const Game = dynamic(() => import("../game/stormfront"), {
@@ -72,7 +72,7 @@ export function SkyRelay() {
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
-        <FiSend aria-hidden="true" /> Play Sky Relay
+        <LuGamepad2 aria-hidden="true" /> Play Sky Relay
       </button>
       {open && <FlightDialog close={close} />}
     </>
