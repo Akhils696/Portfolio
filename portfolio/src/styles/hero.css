@@ -16,6 +16,13 @@
   animation: arrive 1.7s ease-out;
   transform-origin: 75% bottom;
 }
+.landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/sun-circuit.svg") 90% bottom / cover no-repeat;
+  pointer-events: none;
+}
 .landscape img {
   object-fit: cover;
   object-position: 90% bottom;
@@ -259,6 +266,9 @@ nav a:hover::after {
   }
   .landscape img {
     object-position: 60% bottom;
+  }
+  .landscape::after {
+    background-position: 60% bottom;
   }
   .hero h1 {
     font-size: min(8.12vw, 142px);

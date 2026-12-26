@@ -7,11 +7,6 @@ export const experiments = [
         "Design & simulation",
         "I designed an Arduino Nano logger to associate a collection point with a verified visit. My design explores how to reject stale location data and retain a local record when connectivity drops. The work covers firmware simulation and PCB checks. Physical field tests and cellular uploads are still open.",
       ],
-      [
-        "Motion-triggered indicator",
-        "Prototype",
-        "An ESP32 reads an MPU6050 motion sensor over I²C and changes an LED’s state when it detects a shake.",
-      ],
     ],
   },
   {

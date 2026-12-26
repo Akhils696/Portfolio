@@ -395,7 +395,8 @@ form .pill {
     .hero {
       view-timeline-name: --summit;
     }
-    .landscape img {
+    .landscape img,
+    .landscape::after {
       animation: descent linear both;
       animation-timeline: --summit;
       animation-range: exit 0% exit 100%;

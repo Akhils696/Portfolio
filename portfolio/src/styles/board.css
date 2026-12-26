@@ -1,0 +1,87 @@
+.motion-board {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 36px;
+}
+.motion-board h4 {
+  margin: 6px 0 10px;
+  font: 750 clamp(1.35rem, 2vw, 2rem)/1.2 var(--display);
+  letter-spacing: -0.045em;
+}
+.motion-board p {
+  color: #415068;
+  max-width: 44ch;
+  font-size: 16px;
+}
+.motion-board button {
+  margin-top: 18px;
+}
+.board-view {
+  min-width: 0;
+  padding: clamp(12px, 1.7vw, 26px);
+  background:
+    radial-gradient(#85b7f421 1px, transparent 1px) 0 0 / 14px 14px,
+    #10294e;
+  border-radius: 16px;
+  color: #e2efff;
+}
+.board-view svg {
+  width: 100%;
+  max-height: 245px;
+}
+.board-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  border-top: 1px solid #9cc3ef52;
+  padding-top: 14px;
+  font: clamp(12px, 1.15vw, 17px) monospace;
+}
+.board-code span,
+.board-code output {
+  color: #ffbb84;
+}
+.board-view :is(.transfer, .toggle) {
+  opacity: 0;
+}
+@media (min-width: 900px) {
+  .motion-board {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .triggered .sensor {
+    animation: shake-board 0.32s linear;
+  }
+  .triggered :is(.transfer, .toggle) {
+    stroke-dasharray: 0.1 0.9;
+    animation: transmit 0.44s 0.14s linear;
+  }
+  .triggered .toggle {
+    animation-delay: 0.55s;
+  }
+}
+@keyframes shake-board {
+  25%,
+  75% {
+    translate: -5px 0;
+  }
+  50% {
+    translate: 5px 0;
+  }
+}
+@keyframes transmit {
+  0% {
+    stroke-dashoffset: 0.1;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -0.9;
+    opacity: 1;
+  }
+}

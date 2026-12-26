@@ -1,10 +1,12 @@
 import { experiments } from "@/data/engineering";
+import { MotionBoard } from "./motion-board";
 export function Experiments() {
   return (
     <section className="notebook" id="experiments">
       <small className="chapter">02 / Engineering notebook</small>
       <h3>Prototypes &amp; experiments</h3>
       <p>Smaller builds, course work and designs I’m still testing.</p>
+      <MotionBoard />
       {experiments.map(({ area, studies }, i) => (
         <details key={area} open={i === 0}>
           <summary>
