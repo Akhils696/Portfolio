@@ -6,7 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Akhil Senthil | AI/ML Researcher & Full-Stack Developer",
   description:
-    "Akhil Senthil builds computer vision pipelines, machine learning applications and embedded prototypes. Explore engineering case studies, interactive results and research at Amrita Vishwa Vidyapeetham.",
+    "Akhil Senthil is a CSE student at Amrita Vishwa Vidyapeetham, Coimbatore. Explore his computer vision research, machine learning tools and full-stack projects.",
   openGraph: { images: ["https://akhil-696-portfolio.vercel.app/summit.webp"] },
 };
 

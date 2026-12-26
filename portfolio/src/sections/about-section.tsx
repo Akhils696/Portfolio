@@ -81,8 +81,8 @@ export function AboutSection() {
           </div>
           <div>
             <p className="lead">
-              I’m a computer science undergraduate at Amrita Vishwa Vidyapeetham
-              in Coimbatore, India.
+              I’m pursuing a B.Tech in Computer Science and Engineering at
+              Amrita Vishwa Vidyapeetham in Coimbatore, India.
             </p>
             <p>
               How can someone tell when the software is wrong? In the lab, that
@@ -197,8 +197,9 @@ export function AboutSection() {
               <b>8.3</b> / 10 CGPA
             </h3>
             <p>
-              B.Tech in Computer Science and Engineering at Amrita Vishwa
-              Vidyapeetham, Coimbatore · 2024–2028 (expected).
+              B.Tech in CSE · Amrita, Coimbatore
+              <br />
+              Started in 2024 · Expected graduation in 2028
             </p>
           </div>
           <div>

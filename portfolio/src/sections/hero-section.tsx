@@ -61,9 +61,9 @@ export function HeroSection() {
           AI/ML Researcher <span>&amp;</span> Full-Stack Developer
         </p>
         <p className="summary">
-          I build machine learning tools for real decisions, from measuring
-          spray droplets to forecasting demand and reviewing sensitive
-          documents.
+          I’m a CSE student at Amrita, Coimbatore. I build machine learning
+          tools to measure spray droplets, forecast demand and flag sensitive
+          text.
         </p>
         <div className="actions">
           <a href="#projects" className="pill">

@@ -131,6 +131,7 @@ nav a:hover::after {
   animation-delay: 0.16s;
 }
 .hero .summary {
+  text-wrap: pretty;
   font-size: clamp(1rem, 1.34vw, 1.35rem);
   line-height: 1.55;
   max-width: 47ch;
